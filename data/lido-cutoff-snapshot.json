@@ -333,7 +333,7 @@
   },
   "refresh": {
     "mode": "twice-daily",
-    "state": "ok",
+    "state": "running",
     "scheduleUtc": [
       "00:00",
       "12:00"
@@ -342,9 +342,16 @@
     "maxSourceAgeSeconds": 5400,
     "maxOperationalAgeSeconds": 48600,
     "lastSuccessAt": "2026-11-29T00:06:08Z",
-    "lease": null,
+    "lease": {
+      "runId": "25eced01-2045-4ff6-bd9d-d6028d9d48e1",
+      "acquiredAtEpoch": 1795953695,
+      "expiresAtEpoch": 1795955795,
+      "trigger": "relay-dispatch",
+      "rpcCallBudget": 256,
+      "requestKey": "2026-11-29T12:00:00Z"
+    },
     "error": null,
-    "attemptAt": "2026-11-29T00:01:47Z",
+    "attemptAt": "2026-11-29T12:01:35Z",
     "trigger": "relay-dispatch",
     "attemptDay": "2026-10-08",
     "finishedAt": "2026-11-29T00:06:08Z",
@@ -367,6 +374,6 @@
     "lastManualRequestId": "manual-20261022-pruned-catchup-04",
     "lastSuccessSnapshotAsOf": "2026-11-28T23:44:23Z",
     "runId": "478a70d2-cc0b-4d44-9cb2-b183686f84f1",
-    "attemptSlot": "2026-11-29T00:00:00Z"
+    "attemptSlot": "2026-11-29T12:00:00Z"
   }
 }
