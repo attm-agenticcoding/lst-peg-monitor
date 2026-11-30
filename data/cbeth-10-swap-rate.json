@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.447367958049499904",
+  "amount": "11.447581982232715777",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11447367958049499904",
-  "unit_rate": "1.144736795804949990",
+  "amount_out_wei": "11447581982232715777",
+  "unit_rate": "1.144758198223271577",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2026-11-30T16:02:11.000Z",
-  "fetched_at": "2026-11-30T16:02:11.000Z",
-  "generated_at": "2026-11-30T16:02:12.000Z",
-  "valid_until": "2026-11-30T16:17:11.000Z",
+  "observed_at": "2026-11-30T16:10:11.000Z",
+  "fetched_at": "2026-11-30T16:10:11.000Z",
+  "generated_at": "2026-11-30T16:10:12.000Z",
+  "valid_until": "2026-11-30T16:25:11.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,28 +35,30 @@
     "rpc_url": null,
     "exchanges": [
       "aero-cl",
+      "aerodrome-cl",
+      "flux-prop",
       "hydrex-v4",
-      "maverick-v2",
-      "solidly-v3"
+      "kipseli-prop",
+      "maverick-v2"
     ],
-    "response_sha256": "36df517eb9dfc366d8c6e7a4f6a20ce40c938f2f32dc9a46ae4a1b6dbf54278f"
+    "response_sha256": "2abec5fc1c0100771dccad3c19842d5d18ac30b1f040cff6a7b85276ebda73de"
   },
   "coverage": {
-    "available": 2,
+    "available": 1,
     "expected": 2,
-    "partial": false
+    "partial": true
   },
   "quotes": [
     {
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11447367958049499904",
-      "amount": "11.447367958049499904",
-      "amount_before_aggregator_fee": "11.447367958049499904",
+      "amount_out_wei": "11447581982232715777",
+      "amount": "11.447581982232715777",
+      "amount_before_aggregator_fee": "11.447581982232715777",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-11-30T16:02:11.000Z",
-      "fetched_at": "2026-11-30T16:02:11.000Z",
+      "observed_at": "2026-11-30T16:10:11.000Z",
+      "fetched_at": "2026-11-30T16:10:11.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -70,42 +72,19 @@
         "rpc_url": null,
         "exchanges": [
           "aero-cl",
+          "aerodrome-cl",
+          "flux-prop",
           "hydrex-v4",
-          "maverick-v2",
-          "solidly-v3"
+          "kipseli-prop",
+          "maverick-v2"
         ],
-        "response_sha256": "36df517eb9dfc366d8c6e7a4f6a20ce40c938f2f32dc9a46ae4a1b6dbf54278f"
+        "response_sha256": "2abec5fc1c0100771dccad3c19842d5d18ac30b1f040cff6a7b85276ebda73de"
       }
     },
     {
       "provider": "velora",
-      "status": "ok",
-      "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11446088442887421842",
-      "amount": "11.446088442887421842",
-      "amount_before_aggregator_fee": "11.447233166204042246",
-      "aggregator_fee_amount_wei": "1144723316620404",
-      "observed_at": "2026-11-30T16:02:11.000Z",
-      "fetched_at": "2026-11-30T16:02:11.000Z",
-      "source": {
-        "type": "dex_aggregator",
-        "provider": "velora",
-        "chain_id": 8453,
-        "endpoint": "https://api.velora.xyz/prices?srcToken=0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22&destToken=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amount=10000000000000000000&srcDecimals=18&destDecimals=18&side=SELL&network=8453&version=6.2",
-        "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
-        "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "source_time_basis": "source_block_timestamp",
-        "block_number": "64320780",
-        "block_hash": "0x94ffcb6268ce91c79c4968f8f24d6f0c3f20d930678ff5ee2e96058b08843fa7",
-        "rpc_url": "https://base-rpc.publicnode.com",
-        "exchanges": [
-          "aerocl",
-          "hydrex",
-          "maverickv2",
-          "solidlyv3"
-        ],
-        "response_sha256": "5f797011c0ea689ec087e4169210fa1d2320627ec118cc5cf095544104576659"
-      }
+      "status": "unavailable",
+      "error": "source_stale_or_future"
     }
   ]
 }
