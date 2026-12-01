@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.448522121229568128",
+  "amount": "11.448816935029178720",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11448522121229568128",
-  "unit_rate": "1.144852212122956812",
+  "amount_out_wei": "11448816935029178720",
+  "unit_rate": "1.144881693502917872",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2026-12-01T04:03:38.000Z",
-  "fetched_at": "2026-12-01T04:03:38.000Z",
-  "generated_at": "2026-12-01T04:03:38.000Z",
-  "valid_until": "2026-12-01T04:18:38.000Z",
+  "observed_at": "2026-12-01T04:11:38.000Z",
+  "fetched_at": "2026-12-01T04:11:38.000Z",
+  "generated_at": "2026-12-01T04:11:39.000Z",
+  "valid_until": "2026-12-01T04:26:38.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -36,11 +36,13 @@
     "exchanges": [
       "aero-cl",
       "hydrex-v4",
+      "pancake-v3",
       "quickswap-v4",
       "solidly-v3",
-      "uniswap-v4"
+      "uniswap-v4",
+      "uniswapv3"
     ],
-    "response_sha256": "0fb19b81c5efb1dfcf873255573a94640887842298ad8d588d495c4948cb25a0"
+    "response_sha256": "a5f7cd537dcfb6071082cbb0b5def2e57dd7ce269f36c4601226e2ed6771658f"
   },
   "coverage": {
     "available": 2,
@@ -52,12 +54,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11448522121229568128",
-      "amount": "11.448522121229568128",
-      "amount_before_aggregator_fee": "11.448522121229568128",
+      "amount_out_wei": "11448816935029178720",
+      "amount": "11.448816935029178720",
+      "amount_before_aggregator_fee": "11.448816935029178720",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-01T04:03:38.000Z",
-      "fetched_at": "2026-12-01T04:03:38.000Z",
+      "observed_at": "2026-12-01T04:11:38.000Z",
+      "fetched_at": "2026-12-01T04:11:38.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -72,23 +74,25 @@
         "exchanges": [
           "aero-cl",
           "hydrex-v4",
+          "pancake-v3",
           "quickswap-v4",
           "solidly-v3",
-          "uniswap-v4"
+          "uniswap-v4",
+          "uniswapv3"
         ],
-        "response_sha256": "0fb19b81c5efb1dfcf873255573a94640887842298ad8d588d495c4948cb25a0"
+        "response_sha256": "a5f7cd537dcfb6071082cbb0b5def2e57dd7ce269f36c4601226e2ed6771658f"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11447261928755916505",
-      "amount": "11.447261928755916505",
-      "amount_before_aggregator_fee": "11.448406769432859791",
-      "aggregator_fee_amount_wei": "1144840676943286",
-      "observed_at": "2026-12-01T04:03:38.000Z",
-      "fetched_at": "2026-12-01T04:03:38.000Z",
+      "amount_out_wei": "11447546927784075130",
+      "amount": "11.447546927784075130",
+      "amount_before_aggregator_fee": "11.448691796963771507",
+      "aggregator_fee_amount_wei": "1144869179696377",
+      "observed_at": "2026-12-01T04:11:38.000Z",
+      "fetched_at": "2026-12-01T04:11:38.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -97,18 +101,20 @@
         "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "64537213",
-        "block_hash": "0xe6589367cf37afaf6b6b499cc27e3a5d11a871ab5707499adfa1aa2223937f74",
+        "block_number": "64539615",
+        "block_hash": "0x224d38d428831dc6234db3daf07ce3f87812b602c4d4a2421789a98196b8df3e",
         "rpc_url": "https://base-rpc.publicnode.com",
         "exchanges": [
           "aerocl",
+          "aerodromeslipstream",
           "hydrex",
           "pancakeswapv3",
           "quickswapv4",
           "solidlyv3",
+          "uniswapv3",
           "uniswapv4"
         ],
-        "response_sha256": "30cf3b419eb870179a4108782f833c4c368ae5ae9a53cbf461bd77c16483f515"
+        "response_sha256": "8edfebbbe049d2f59ab21e1df241d8ebf9ec370c8ce67adcf8d8d629a7397f9b"
       }
     }
   ]
