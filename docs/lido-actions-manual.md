@@ -14,8 +14,8 @@ on 2026-10-08. The prior external daily task was confirmed paused by its owner o
 workflow, main branch, repository and head SHA before consuming a slot. The
 original run's `created_at` determines its 12-hour slot, recorded explicitly as
 `utcSlotBasis=github_run_created_at`. The cron expression's hour must match that
-slot. A delayed midnight event created after noon is rejected, not reinterpreted
-as a noon event. GitHub supplies no documented nominal occurrence timestamp, so
+slot. A delayed midnight event created after noon skips without consuming the
+noon slot. GitHub supplies no documented nominal occurrence timestamp, so
 creation-slot evidence does not claim exact on-time cron delivery.
 
 Durable `refresh.attemptSlot` and the lease's `requestKey` use
@@ -59,9 +59,10 @@ receiver validates GitHub Actions bot identity and an active referenced relay
 The audit's `scheduledRequest` carries the slot, original run creation time, relay
 run/head and dispatched slot; it never labels a relay event as native cron.
 
-No new credential, permission, relay service, or manual request is created. Sender
-API requests retain a ten-second bound. Dispatch/consumed-slot outcomes and API
-failures stop additional checks in that relay process for the current slot; its
+The receiver uses its existing ephemeral token with `actions: read` for workflow
+provenance, which avoids relying on the runner's unauthenticated GitHub API
+quota. Sender API requests retain a ten-second bound. Dispatch/consumed-slot
+outcomes and API failures stop additional checks in that relay process for the current slot; its
 shell gate resets at the next 12-hour boundary. An active lease/run may be checked
 again later. A later process always checks durable state before sending.
 
@@ -123,7 +124,7 @@ The production run inherits its budget from the read-back durable lease.
 Cron and relay slot leases always use 256; a manual 320 request remains specific to that
 explicit request. The next ordinary lease defaults to 256 again. Both routes
 retain shared two-second RPC admission and bounded same-request read-timeout retries across the existing RPC roles
-(once per parameter key, at most three per run), with failed retries charged to the same budget.
+(once per parameter key, at most six per run), with failed retries charged to the same budget.
 
 The controller never calls `resume`. An eligible `paused` result is deliberately
 aborted in the same job under the original journal/lease guards because this
@@ -155,7 +156,7 @@ released by this job. Abrupt runner loss may prevent cleanup; its lease expires
 naturally and the run must not be reported as successful.
 
 Only the controller receives the automatically supplied, short-lived repository
-token. Its permissions are `contents:write` and `pages:write`. There is no PAT,
+token. Its permissions are `actions:read`, `contents:write` and `pages:write`. There is no PAT,
 new account, key, payment, `actions:write`, or persisted Git credential helper.
 Collector subprocesses use an explicit environment allowlist excluding GitHub,
 runtime/OIDC and other tokens, Python hooks, Git configuration, and proxies.
@@ -235,4 +236,4 @@ Official API and behavior references:
 - [Request a GitHub Pages build](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build)
 - [Workflow triggering and GitHub-token events](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
 - [GitHub schedule semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
-- [Read public workflow-run provenance](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run)
+- [Read workflow-run provenance](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run)

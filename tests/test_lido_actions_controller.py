@@ -502,7 +502,7 @@ class ScheduledControllerTests(ControllerFixture, unittest.TestCase):
 
 
 class ApiTests(unittest.TestCase):
-    def test_public_schedule_provenance_has_no_token_and_is_exactly_scoped(self):
+    def test_schedule_provenance_uses_repo_token_only_for_a_run_id(self):
         response = Mock(status=200)
         response.read.return_value = b'{"id":123456}'
         opener = MagicMock()
@@ -511,14 +511,11 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(api.workflow_run('123456'), {'id': 123456})
         request = opener.open.call_args.args[0]
         self.assertEqual(request.full_url, ac.API + '/repos/' + ac.REPOSITORY + '/actions/runs/123456')
-        self.assertFalse(request.has_header('Authorization'))
-        for path in ('/repos/' + ac.REPOSITORY + '/actions/runs/../secrets',
-                     '/repos/other/repo/actions/runs/123456',
-                     '/repos/' + ac.REPOSITORY + '/actions/runs/123456?anything=1'):
+        self.assertEqual(request.method, 'GET')
+        self.assertEqual(request.get_header('Authorization'), 'Bearer secret-token')
+        for run_id in ('../secrets', '123456?anything=1', '0'):
             with self.assertRaises(ac.Stopped):
-                api.request('GET', path, public_run=True)
-        with self.assertRaises(ac.Stopped):
-            api.request('POST', '/repos/' + ac.REPOSITORY + '/actions/runs/123456', public_run=True)
+                api.workflow_run(run_id)
         self.assertEqual(opener.open.call_count, 1)
 
     def test_exact_head_mutation_two_files_without_ref_force_or_extra_scope(self):

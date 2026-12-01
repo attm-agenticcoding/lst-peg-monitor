@@ -62,8 +62,8 @@ class SlotControllerTests(ControllerFixture, unittest.TestCase):
         for at, cron in (('2026-10-08T12:01:00Z', '0 0 * * *'),
                          ('2026-10-09T00:01:00Z', '0 12 * * *')):
             self.configure(at, cron)
-            with self.assertRaises(ac.Stopped):
-                self.controller.execute()
+            self.assertEqual(self.controller.execute(), {
+                'stage': 'skipped', 'reason': 'native cron arrived outside its scheduled UTC slot'})
         self.configure('2026-10-08T11:59:59Z', '0 0 * * *')
         self.now += 1
         with self.assertRaises(ac.Stopped):

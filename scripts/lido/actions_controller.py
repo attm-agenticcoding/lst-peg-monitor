@@ -44,6 +44,10 @@ class Stopped(RuntimeError):
     pass
 
 
+class StaleCron(Stopped):
+    """A verified native cron arrived in the other UTC slot."""
+
+
 class HeadMoved(Stopped):
     pass
 
@@ -177,7 +181,7 @@ def scheduled_request(api, environment, now, *, relay=False):
                'githubHeadSha': run['head_sha'], 'utcSlotBasis': 'github_run_created_at'}
     validate_schedule_slot(request, now)
     if not relay and SCHEDULE_CRONS[event['schedule']] != request['requestKey'][11:13]:
-        raise Stopped('cron hour does not match its creation slot; no backfill allowed')
+        raise StaleCron('native cron arrived outside its scheduled UTC slot')
     if relay:
         if (run.get('actor', {}).get('login') != 'github-actions[bot]'
                 or run.get('actor', {}).get('type') != 'Bot'):
@@ -239,14 +243,9 @@ class GitHub:
         self._opener = opener or urllib.request.build_opener(NoRedirect())
         self._blobs = {}
 
-    def request(self, method, path, payload=None, *, public=False, public_run=False):
+    def request(self, method, path, payload=None, *, public=False):
         # Do not accept arbitrary URLs or forward a repository token to Pages.
-        if public_run:
-            allowed_run = r'/repos/' + re.escape(REPOSITORY) + r'/actions/runs/[1-9][0-9]*'
-            if public or method != 'GET' or payload is not None or not re.fullmatch(allowed_run, path):
-                raise Stopped('unexpected public workflow-run read')
-            url = API + path
-        elif public:
+        if public:
             if path not in DATA_PATHS or method != 'GET' or payload is not None:
                 raise Stopped('unexpected public read')
             url = PAGES + path
@@ -258,7 +257,7 @@ class GitHub:
                    'X-GitHub-Api-Version': '2022-11-28', 'Cache-Control': 'no-cache'}
         if payload is not None:
             headers['Content-Type'] = 'application/json'
-        if not public and not public_run:
+        if not public:
             headers['Authorization'] = 'Bearer ' + self._token
         raw = None if payload is None else json.dumps(payload).encode()
         req = urllib.request.Request(url, data=raw, headers=headers, method=method)
@@ -280,9 +279,12 @@ class GitHub:
         return self.request(method, '/repos/' + REPOSITORY + path, payload)
 
     def workflow_run(self, run_id):
-        # Public repository metadata requires no token or new Actions permission.
-        return self.request('GET', '/repos/' + REPOSITORY + '/actions/runs/' + run_id,
-                            public_run=True)
+        if not re.fullmatch(r'[1-9][0-9]*', run_id):
+            raise Stopped('unexpected workflow-run ID')
+        try:
+            return self.rest('/actions/runs/' + run_id)
+        except ApiFailure as error:
+            raise ApiFailure(f'workflow-run provenance read failed: {error}', error.status) from None
 
     def validate_push(self, before, after):
         before, after = checked_sha(before), checked_sha(after)
@@ -606,10 +608,13 @@ class Controller:
 
     def execute(self, request_raw=None):
         mode = invocation_mode(self.environment)
-        schedule = (scheduled_request(self.api, self.environment, int(self.now()))
-                    if mode == 'scheduled' else
-                    scheduled_request(self.api, self.environment, int(self.now()), relay=True)
-                    if mode == 'relay-dispatch' else None)
+        schedule = None
+        if mode != 'manual':
+            try:
+                schedule = scheduled_request(self.api, self.environment, int(self.now()),
+                                             relay=mode == 'relay-dispatch')
+            except StaleCron as error:
+                return {'stage': 'skipped', 'reason': str(error)}
         request = None if schedule is not None else read_request(request_raw)
         if schedule is None and request is None:
             return {'stage': 'skipped', 'reason': 'manual request is inert'}

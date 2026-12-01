@@ -190,7 +190,7 @@ class BoundedTimeoutRetryTests(unittest.TestCase):
                              [row['data']['request']['method'], row['data']['request']['params']])
         self.assertEqual(json.loads(self.fixture.seal_path.read_text()), self.journal.seal)
         self.assertEqual(self.journal.seal['attempts'], self.journal.calls)
-        self.assertLessEqual(len(retries), 3)
+        self.assertLessEqual(len(retries), 6)
 
     def test_one_timeout_replays_identically_and_preserves_exact_fresh_suffix(self):
         failed = False
@@ -255,7 +255,7 @@ class BoundedTimeoutRetryTests(unittest.TestCase):
             self.fixture.reopen()
         wire.assert_not_called()
 
-    def test_three_distinct_retries_succeed_and_fourth_timeout_is_terminal(self):
+    def test_six_distinct_retries_succeed_and_seventh_timeout_is_terminal(self):
         self.authenticate()
         counts = {}
         def respond(request):
@@ -265,15 +265,18 @@ class BoundedTimeoutRetryTests(unittest.TestCase):
                 raise read_timeout()
             return self.fake(request['method'], request['params'])
         transport = Transport(respond)
+        addresses = [ex.ADDRESSES[name] for name in ('core', 'el_vault', 'withdrawal_vault')]
         with patch('refresh.open_rpc', side_effect=transport):
+            for address in addresses:
+                self.rpc('eth_getBalance', [address, '0x69'])
             for number in (101, 102, 103):
                 self.rpc.fetch_headers([number])
             with self.assertRaises(TimeoutError):
                 self.rpc.fetch_headers([104])
         self.rpc.drain()
-        self.assertEqual(counts, {'0x65': 2, '0x66': 2, '0x67': 2, '0x68': 1})
-        self.assertEqual(self.grant_count(), 3)
-        self.assertEqual(self.journal.calls, 11)
+        self.assertEqual(counts, dict.fromkeys([*addresses, '0x65', '0x66', '0x67'], 2) | {'0x68': 1})
+        self.assertEqual(self.grant_count(), 6)
+        self.assertEqual(self.journal.calls, 17)
         self.assertEqual(self.journal.status, 'terminal')
         self.assert_pacing_and_seal()
 
@@ -609,21 +612,24 @@ class BoundedTimeoutRetryTests(unittest.TestCase):
                 raise read_timeout()
             return self.fake(request['method'], request['params'])
         transport = Transport(respond)
+        addresses = [ex.ADDRESSES[name] for name in ('core', 'el_vault', 'withdrawal_vault')]
         with patch('refresh.open_rpc', side_effect=transport):
+            for address in addresses:
+                self.rpc('eth_getBalance', [address, '0x69'])
             for number in (101, 102, 103):
                 self.rpc.fetch_headers([number])
-        self.journal.pause('offline interruption after three completed retries')
+        self.journal.pause('offline interruption after six completed retries')
         self.journal.close()
         self.journal = self.fixture.reopen()
         self.rpc = self.new_rpc(self.journal)
         self.authenticate()
-        self.assertEqual(self.grant_count(), 3)
+        self.assertEqual(self.grant_count(), 6)
         with patch('refresh.open_rpc', side_effect=transport):
             # Successful retry bytes may be revalidated/reused without a third read.
             self.rpc.fetch_headers([101, 102, 103])
             with self.assertRaises(TimeoutError):
                 self.rpc.fetch_headers([104])
-        self.assertEqual(counts, {'0x65': 2, '0x66': 2, '0x67': 2, '0x68': 1})
+        self.assertEqual(counts, dict.fromkeys([*addresses, '0x65', '0x66', '0x67'], 2) | {'0x68': 1})
         self.assertEqual(self.journal.status, 'terminal')
 
     def test_unsealed_allowance_never_dispatches_retry(self):

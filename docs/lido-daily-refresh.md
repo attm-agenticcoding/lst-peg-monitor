@@ -293,7 +293,7 @@ CLI or environment override for the production pace.
 ### Bounded same-request read timeout
 
 The durable collector permits one narrowly classified timeout retry for each
-identical method-and-parameters key, with at most three retry allowances in the
+identical method-and-parameters key, with at most six retry allowances in the
 original run. The eligible durable roles are `anchor`, `historical_logs`,
 `event_header`, `balance` and `terminal`, within their existing pinned source and
 method/parameter scope. This includes the observed log and finalized-head read
