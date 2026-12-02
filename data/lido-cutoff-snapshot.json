@@ -333,7 +333,7 @@
   },
   "refresh": {
     "mode": "twice-daily",
-    "state": "running",
+    "state": "error",
     "scheduleUtc": [
       "00:00",
       "12:00"
@@ -342,19 +342,12 @@
     "maxSourceAgeSeconds": 5400,
     "maxOperationalAgeSeconds": 48600,
     "lastSuccessAt": "2026-11-30T12:09:19Z",
-    "lease": {
-      "runId": "b4d74118-9fae-4d1c-b396-14749ed18a07",
-      "acquiredAtEpoch": 1796169773,
-      "expiresAtEpoch": 1796171873,
-      "trigger": "relay-dispatch",
-      "rpcCallBudget": 256,
-      "requestKey": "2026-12-02T00:00:00Z"
-    },
-    "error": null,
+    "lease": null,
+    "error": "The read operation timed out",
     "attemptAt": "2026-12-02T00:02:53Z",
     "trigger": "relay-dispatch",
     "attemptDay": "2026-10-08",
-    "finishedAt": "2026-12-01T12:10:23Z",
+    "finishedAt": "2026-12-02T00:08:53Z",
     "accessBlocked": false,
     "manualAttemptIds": [
       "manual-20261007-diagnostic-fb355c4d",
