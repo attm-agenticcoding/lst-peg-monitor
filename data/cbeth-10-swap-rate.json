@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.447869798758396800",
+  "amount": "11.448000434968949248",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11447869798758396800",
-  "unit_rate": "1.144786979875839680",
+  "amount_out_wei": "11448000434968949248",
+  "unit_rate": "1.144800043496894924",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2026-12-02T22:00:41.000Z",
-  "fetched_at": "2026-12-02T22:00:41.000Z",
-  "generated_at": "2026-12-02T22:00:41.000Z",
-  "valid_until": "2026-12-02T22:15:41.000Z",
+  "observed_at": "2026-12-02T22:08:40.000Z",
+  "fetched_at": "2026-12-02T22:08:40.000Z",
+  "generated_at": "2026-12-02T22:08:40.000Z",
+  "valid_until": "2026-12-02T22:23:40.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,29 +35,31 @@
     "rpc_url": null,
     "exchanges": [
       "aero-cl",
+      "hanji",
       "hydrex-v4",
+      "lunarbase",
       "maverick-v2",
       "solidly-v3",
       "uniswap-v4"
     ],
-    "response_sha256": "5d9109cbe1c5be8ec388c291bba2af1bba95d37dd4eef8d5a12e44a9d7e28c64"
+    "response_sha256": "3412ad7ef2d37e2a78045b469f5921cb8939825ae5e90ae6718d82133e0aa7d9"
   },
   "coverage": {
-    "available": 1,
+    "available": 2,
     "expected": 2,
-    "partial": true
+    "partial": false
   },
   "quotes": [
     {
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11447869798758396800",
-      "amount": "11.447869798758396800",
-      "amount_before_aggregator_fee": "11.447869798758396800",
+      "amount_out_wei": "11448000434968949248",
+      "amount": "11.448000434968949248",
+      "amount_before_aggregator_fee": "11.448000434968949248",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-02T22:00:41.000Z",
-      "fetched_at": "2026-12-02T22:00:41.000Z",
+      "observed_at": "2026-12-02T22:08:40.000Z",
+      "fetched_at": "2026-12-02T22:08:40.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -71,18 +73,47 @@
         "rpc_url": null,
         "exchanges": [
           "aero-cl",
+          "hanji",
           "hydrex-v4",
+          "lunarbase",
           "maverick-v2",
           "solidly-v3",
           "uniswap-v4"
         ],
-        "response_sha256": "5d9109cbe1c5be8ec388c291bba2af1bba95d37dd4eef8d5a12e44a9d7e28c64"
+        "response_sha256": "3412ad7ef2d37e2a78045b469f5921cb8939825ae5e90ae6718d82133e0aa7d9"
       }
     },
     {
       "provider": "velora",
-      "status": "unavailable",
-      "error": "source_stale_or_future"
+      "status": "ok",
+      "amount_in_wei": "10000000000000000000",
+      "amount_out_wei": "11446654550521643729",
+      "amount": "11.446654550521643729",
+      "amount_before_aggregator_fee": "11.447799330454689198",
+      "aggregator_fee_amount_wei": "1144779933045469",
+      "observed_at": "2026-12-02T22:08:40.000Z",
+      "fetched_at": "2026-12-02T22:08:40.000Z",
+      "source": {
+        "type": "dex_aggregator",
+        "provider": "velora",
+        "chain_id": 8453,
+        "endpoint": "https://api.velora.xyz/prices?srcToken=0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22&destToken=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amount=10000000000000000000&srcDecimals=18&destDecimals=18&side=SELL&network=8453&version=6.2",
+        "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
+        "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "source_time_basis": "source_block_timestamp",
+        "block_number": "65294724",
+        "block_hash": "0x1b6b1bbe6c38a8bc1004ff5104198881931527bd2a896dedb43ab1b0bf0efe8c",
+        "rpc_url": "https://base-rpc.publicnode.com",
+        "exchanges": [
+          "aerocl",
+          "hydrex",
+          "maverickv2",
+          "metric-v1",
+          "solidlyv3",
+          "uniswapv4"
+        ],
+        "response_sha256": "cd80f87a0b3314c5aaa6bec122bff66ec94281693d4a3252a591def4a3f60eca"
+      }
     }
   ]
 }
