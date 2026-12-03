@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "124.854464690651739213",
+  "amount": "124.799324663243326882",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "124854464690651739213",
-  "unit_rate": "1.248544646906517392",
+  "amount_out_wei": "124799324663243326882",
+  "unit_rate": "1.247993246632433268",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-03T23:16:59.000Z",
-  "fetched_at": "2026-12-03T23:17:00.000Z",
-  "generated_at": "2026-12-03T23:17:00.000Z",
-  "valid_until": "2026-12-03T23:31:59.000Z",
+  "observed_at": "2026-12-03T23:25:00.000Z",
+  "fetched_at": "2026-12-03T23:25:00.000Z",
+  "generated_at": "2026-12-03T23:25:00.000Z",
+  "valid_until": "2026-12-03T23:40:00.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -38,9 +38,10 @@
       "curve-stable-plain",
       "etherfi-vampire",
       "lido",
+      "uniswap-v4",
       "uniswapv3"
     ],
-    "response_sha256": "b27c024e41925355df3bae29a865a2970103d8a0414699936b5bb5f12490c822"
+    "response_sha256": "89eb86e96fde22282e315f01703505ba184146ac5e2507e095fc795b60baa5fa"
   },
   "coverage": {
     "available": 2,
@@ -52,12 +53,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124854464690651739213",
-      "amount": "124.854464690651739213",
-      "amount_before_aggregator_fee": "124.854464690651739213",
+      "amount_out_wei": "124799324663243326882",
+      "amount": "124.799324663243326882",
+      "amount_before_aggregator_fee": "124.799324663243326882",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-03T23:16:59.000Z",
-      "fetched_at": "2026-12-03T23:17:00.000Z",
+      "observed_at": "2026-12-03T23:25:00.000Z",
+      "fetched_at": "2026-12-03T23:25:00.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -74,21 +75,22 @@
           "curve-stable-plain",
           "etherfi-vampire",
           "lido",
+          "uniswap-v4",
           "uniswapv3"
         ],
-        "response_sha256": "b27c024e41925355df3bae29a865a2970103d8a0414699936b5bb5f12490c822"
+        "response_sha256": "89eb86e96fde22282e315f01703505ba184146ac5e2507e095fc795b60baa5fa"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124840777066095305176",
-      "amount": "124.840777066095305176",
-      "amount_before_aggregator_fee": "124.853262392334538630",
-      "aggregator_fee_amount_wei": "12485326239233454",
-      "observed_at": "2026-12-03T23:16:47.000Z",
-      "fetched_at": "2026-12-03T23:16:59.000Z",
+      "amount_out_wei": "124777506949659856863",
+      "amount": "124.777506949659856863",
+      "amount_before_aggregator_fee": "124.789985948254682331",
+      "aggregator_fee_amount_wei": "12478998594825468",
+      "observed_at": "2026-12-03T23:24:47.000Z",
+      "fetched_at": "2026-12-03T23:25:00.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -97,15 +99,16 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26552849",
-        "block_hash": "0x216d9dea247cccc1dc1803efaa27ea4d48732ef0d7303e619a8e9ea6f431fb86",
+        "block_number": "26552889",
+        "block_hash": "0xad7e84fa2f181013c874d30516efa8634caa4b9667c022bbf58943a604801312",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
           "curvestablefactory",
           "curvestableplain",
+          "uniswapv4",
           "wsteth"
         ],
-        "response_sha256": "7783057ee0854d08f1f30bd187cfab9e11627f857ea8efcc099dd1574a65e619"
+        "response_sha256": "f02e7bfb48b6ebc13af1556a19fe69e0e61d30d3731717c1fa0354bcaee5dcab"
       }
     }
   ]
