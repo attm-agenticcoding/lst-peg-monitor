@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "124.936104265196570838",
+  "amount": "124.939539436125420526",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "124936104265196570838",
-  "unit_rate": "1.249361042651965708",
+  "amount_out_wei": "124939539436125420526",
+  "unit_rate": "1.249395394361254205",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-04T11:32:41.000Z",
-  "fetched_at": "2026-12-04T11:32:41.000Z",
-  "generated_at": "2026-12-04T11:32:41.000Z",
-  "valid_until": "2026-12-04T11:47:41.000Z",
+  "observed_at": "2026-12-04T11:40:42.000Z",
+  "fetched_at": "2026-12-04T11:40:42.000Z",
+  "generated_at": "2026-12-04T11:40:42.000Z",
+  "valid_until": "2026-12-04T11:55:42.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,9 +35,10 @@
     "rpc_url": null,
     "exchanges": [
       "curve-stable-plain",
-      "lido"
+      "lido",
+      "uniswapv3"
     ],
-    "response_sha256": "0ccdc53c011eaefb3c859346aac141b0c04fdea9573638de3e01930172d0d399"
+    "response_sha256": "900bc1f154b57bd53c2b986cbaa74f84573eda244aa3a6742b03518b81e14f31"
   },
   "coverage": {
     "available": 2,
@@ -49,12 +50,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124936104265196570838",
-      "amount": "124.936104265196570838",
-      "amount_before_aggregator_fee": "124.936104265196570838",
+      "amount_out_wei": "124939539436125420526",
+      "amount": "124.939539436125420526",
+      "amount_before_aggregator_fee": "124.939539436125420526",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-04T11:32:41.000Z",
-      "fetched_at": "2026-12-04T11:32:41.000Z",
+      "observed_at": "2026-12-04T11:40:42.000Z",
+      "fetched_at": "2026-12-04T11:40:42.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -68,21 +69,22 @@
         "rpc_url": null,
         "exchanges": [
           "curve-stable-plain",
-          "lido"
+          "lido",
+          "uniswapv3"
         ],
-        "response_sha256": "0ccdc53c011eaefb3c859346aac141b0c04fdea9573638de3e01930172d0d399"
+        "response_sha256": "900bc1f154b57bd53c2b986cbaa74f84573eda244aa3a6742b03518b81e14f31"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124923609735142038328",
-      "amount": "124.923609735142038328",
-      "amount_before_aggregator_fee": "124.936103345476585987",
-      "aggregator_fee_amount_wei": "12493610334547659",
-      "observed_at": "2026-12-04T11:32:35.000Z",
-      "fetched_at": "2026-12-04T11:32:41.000Z",
+      "amount_out_wei": "124927044862896970603",
+      "amount": "124.927044862896970603",
+      "amount_before_aggregator_fee": "124.939538816778648468",
+      "aggregator_fee_amount_wei": "12493953881677865",
+      "observed_at": "2026-12-04T11:40:35.000Z",
+      "fetched_at": "2026-12-04T11:40:41.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -91,15 +93,16 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26556511",
-        "block_hash": "0x1ccc9a04e1652bd8ab10e1a565bc9075560edce07fbfe4c1ac4e29c755a43940",
+        "block_number": "26556551",
+        "block_hash": "0x8a6432937687a4e9d6a3f5bde576918ba4ab03c92b8eb40e540793b7d29db266",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
           "curvestablefactory",
           "curvestableplain",
+          "uniswapv3",
           "wsteth"
         ],
-        "response_sha256": "923590d6c4d6de6d63febb26fc7609ba09ca2479ea30a020922c31559b811e96"
+        "response_sha256": "2054054633c5e9230e98479ce6884e7abfcc9fa7693ff27cba355ad5f83205ca"
       }
     }
   ]
