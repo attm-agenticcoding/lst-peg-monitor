@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "123.261122722557397000",
+  "amount": "123.135520158347638695",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "123261122722557397000",
-  "unit_rate": "1.232611227225573970",
+  "amount_out_wei": "123135520158347638695",
+  "unit_rate": "1.231355201583476386",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-04T23:19:29.000Z",
-  "fetched_at": "2026-12-04T23:19:29.000Z",
-  "generated_at": "2026-12-04T23:19:29.000Z",
-  "valid_until": "2026-12-04T23:34:29.000Z",
+  "observed_at": "2026-12-04T23:21:29.000Z",
+  "fetched_at": "2026-12-04T23:21:29.000Z",
+  "generated_at": "2026-12-04T23:21:29.000Z",
+  "valid_until": "2026-12-04T23:36:29.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -34,14 +34,15 @@
     "block_hash": null,
     "rpc_url": null,
     "exchanges": [
-      "curve-stable-ng",
+      "aero-cl",
+      "curve-lending",
       "curve-stable-plain",
-      "fluid-dex-t1",
+      "curve-tricrypto-ng",
       "lido",
-      "puffer-pufeth",
-      "uniswap-v4"
+      "uniswap-v4",
+      "uniswapv3"
     ],
-    "response_sha256": "36f379b34e1f09533a4f3ad87bed39666a93cbbd5943e26cd9529a663b26e3c1"
+    "response_sha256": "4d259c9a5f3e81f9efd85fb5fc78ca4073118ac44149299c64721596825aeab9"
   },
   "coverage": {
     "available": 2,
@@ -53,12 +54,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "123261122722557397000",
-      "amount": "123.261122722557397000",
-      "amount_before_aggregator_fee": "123.261122722557397000",
+      "amount_out_wei": "123135520158347638695",
+      "amount": "123.135520158347638695",
+      "amount_before_aggregator_fee": "123.135520158347638695",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-04T23:19:29.000Z",
-      "fetched_at": "2026-12-04T23:19:29.000Z",
+      "observed_at": "2026-12-04T23:21:29.000Z",
+      "fetched_at": "2026-12-04T23:21:29.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -71,26 +72,27 @@
         "block_hash": null,
         "rpc_url": null,
         "exchanges": [
-          "curve-stable-ng",
+          "aero-cl",
+          "curve-lending",
           "curve-stable-plain",
-          "fluid-dex-t1",
+          "curve-tricrypto-ng",
           "lido",
-          "puffer-pufeth",
-          "uniswap-v4"
+          "uniswap-v4",
+          "uniswapv3"
         ],
-        "response_sha256": "36f379b34e1f09533a4f3ad87bed39666a93cbbd5943e26cd9529a663b26e3c1"
+        "response_sha256": "4d259c9a5f3e81f9efd85fb5fc78ca4073118ac44149299c64721596825aeab9"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "123121577362877383393",
-      "amount": "123.121577362877383393",
-      "amount_before_aggregator_fee": "123.133890751952578651",
-      "aggregator_fee_amount_wei": "12313389075195258",
-      "observed_at": "2026-12-04T23:19:23.000Z",
-      "fetched_at": "2026-12-04T23:19:29.000Z",
+      "amount_out_wei": "123012989984123211334",
+      "amount": "123.012989984123211334",
+      "amount_before_aggregator_fee": "123.025292513374548789",
+      "aggregator_fee_amount_wei": "12302529251337455",
+      "observed_at": "2026-12-04T23:21:23.000Z",
+      "fetched_at": "2026-12-04T23:21:29.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -99,14 +101,14 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26560037",
-        "block_hash": "0x943200df4a04eea2efe2ac16fdee83e72d370d3429c39b7bbbb8ff5d4383725d",
+        "block_number": "26560047",
+        "block_hash": "0x522d1c3d1af693565cb9ee2491e84dbf8382d11cf8fd084196457a4f65ffd561",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
           "curvestableplain",
           "wsteth"
         ],
-        "response_sha256": "95984a47b3a35883e5009989838c4976844ff76f5be4ec98a4c5252b3e62e8e5"
+        "response_sha256": "b0f611484bec7b93fb922552e603ea229ee70e4d8bd75ba7b6d7583a7f2a7d05"
       }
     }
   ]
