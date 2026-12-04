@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.434565579014682912",
+  "amount": "11.432551044813134048",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11434565579014682912",
-  "unit_rate": "1.143456557901468291",
+  "amount_out_wei": "11432551044813134048",
+  "unit_rate": "1.143255104481313404",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2026-12-04T21:35:29.000Z",
-  "fetched_at": "2026-12-04T21:35:29.000Z",
-  "generated_at": "2026-12-04T21:35:29.000Z",
-  "valid_until": "2026-12-04T21:50:29.000Z",
+  "observed_at": "2026-12-04T21:43:29.000Z",
+  "fetched_at": "2026-12-04T21:43:29.000Z",
+  "generated_at": "2026-12-04T21:43:29.000Z",
+  "valid_until": "2026-12-04T21:58:29.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -36,10 +36,12 @@
     "exchanges": [
       "aero-cl",
       "aerodrome-cl",
+      "alien-base-cl",
       "curve",
+      "quickswap-v4",
       "uniswapv3"
     ],
-    "response_sha256": "ed06b4cf44fe438701a46a6c79c151cf378b08e7af8695a34d5a9fb2c1d5e927"
+    "response_sha256": "62d1c1fc0fe8634625f1f6b33e1befd1967670ec5bc4100ce15c66d335c48b87"
   },
   "coverage": {
     "available": 2,
@@ -51,12 +53,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11434565579014682912",
-      "amount": "11.434565579014682912",
-      "amount_before_aggregator_fee": "11.434565579014682912",
+      "amount_out_wei": "11432551044813134048",
+      "amount": "11.432551044813134048",
+      "amount_before_aggregator_fee": "11.432551044813134048",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-04T21:35:29.000Z",
-      "fetched_at": "2026-12-04T21:35:29.000Z",
+      "observed_at": "2026-12-04T21:43:29.000Z",
+      "fetched_at": "2026-12-04T21:43:29.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -71,22 +73,24 @@
         "exchanges": [
           "aero-cl",
           "aerodrome-cl",
+          "alien-base-cl",
           "curve",
+          "quickswap-v4",
           "uniswapv3"
         ],
-        "response_sha256": "ed06b4cf44fe438701a46a6c79c151cf378b08e7af8695a34d5a9fb2c1d5e927"
+        "response_sha256": "62d1c1fc0fe8634625f1f6b33e1befd1967670ec5bc4100ce15c66d335c48b87"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11433325177037093252",
-      "amount": "11.433325177037093252",
-      "amount_before_aggregator_fee": "11.434468623899483200",
-      "aggregator_fee_amount_wei": "1143446862389948",
-      "observed_at": "2026-12-04T21:35:29.000Z",
-      "fetched_at": "2026-12-04T21:35:29.000Z",
+      "amount_out_wei": "11431306389258653963",
+      "amount": "11.431306389258653963",
+      "amount_before_aggregator_fee": "11.432449634222076171",
+      "aggregator_fee_amount_wei": "1143244963422208",
+      "observed_at": "2026-12-04T21:43:29.000Z",
+      "fetched_at": "2026-12-04T21:43:29.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -95,18 +99,19 @@
         "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "66148769",
-        "block_hash": "0x6242d207e0767a8241fae629111638ab881a0c7c9301a3fa85709d70f66450fa",
+        "block_number": "66151170",
+        "block_hash": "0x5a43fa5968e02f3168572231439241f134abb3a0a11136867c2a4dc1fcae8ecd",
         "rpc_url": "https://base-rpc.publicnode.com",
         "exchanges": [
           "aerocl",
           "aerodromeslipstream",
           "curvetwocrypto",
+          "hydrex",
           "quickswapv4",
-          "solidlyv3",
-          "uniswapv3"
+          "uniswapv3",
+          "uniswapv4"
         ],
-        "response_sha256": "d91c35cb786edcbeefcf573fd8c887a7dd6631235eb21d3cbe66324fc5b83012"
+        "response_sha256": "ade28b151cedbbece25929e4d535436992b871220101460a6392474dde2c67bf"
       }
     }
   ]
