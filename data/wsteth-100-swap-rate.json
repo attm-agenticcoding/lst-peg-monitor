@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "124.900769806808048388",
+  "amount": "124.896146877282265981",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "124900769806808048388",
-  "unit_rate": "1.249007698068080483",
+  "amount_out_wei": "124896146877282265981",
+  "unit_rate": "1.248961468772822659",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-04T20:35:29.000Z",
-  "fetched_at": "2026-12-04T20:35:29.000Z",
-  "generated_at": "2026-12-04T20:35:29.000Z",
-  "valid_until": "2026-12-04T20:50:29.000Z",
+  "observed_at": "2026-12-04T20:43:29.000Z",
+  "fetched_at": "2026-12-04T20:43:29.000Z",
+  "generated_at": "2026-12-04T20:43:29.000Z",
+  "valid_until": "2026-12-04T20:58:29.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,11 +35,10 @@
     "rpc_url": null,
     "exchanges": [
       "curve-stable-plain",
-      "ekubo-v3",
       "lido",
       "uniswapv3"
     ],
-    "response_sha256": "b39ced0688cccb37e9aa07aad59d5f1dbfa16b60cdf9e90f24505652225214f3"
+    "response_sha256": "7a30f32dd82f6c4deca66d846d2273bac50824188120255631135aba33532362"
   },
   "coverage": {
     "available": 2,
@@ -51,12 +50,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124900769806808048388",
-      "amount": "124.900769806808048388",
-      "amount_before_aggregator_fee": "124.900769806808048388",
+      "amount_out_wei": "124896146877282265981",
+      "amount": "124.896146877282265981",
+      "amount_before_aggregator_fee": "124.896146877282265981",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-04T20:35:29.000Z",
-      "fetched_at": "2026-12-04T20:35:29.000Z",
+      "observed_at": "2026-12-04T20:43:29.000Z",
+      "fetched_at": "2026-12-04T20:43:29.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -70,23 +69,22 @@
         "rpc_url": null,
         "exchanges": [
           "curve-stable-plain",
-          "ekubo-v3",
           "lido",
           "uniswapv3"
         ],
-        "response_sha256": "b39ced0688cccb37e9aa07aad59d5f1dbfa16b60cdf9e90f24505652225214f3"
+        "response_sha256": "7a30f32dd82f6c4deca66d846d2273bac50824188120255631135aba33532362"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124887129923396321125",
-      "amount": "124.887129923396321125",
-      "amount_before_aggregator_fee": "124.899619885384859611",
-      "aggregator_fee_amount_wei": "12489961988538486",
-      "observed_at": "2026-12-04T20:35:23.000Z",
-      "fetched_at": "2026-12-04T20:35:29.000Z",
+      "amount_out_wei": "124883100281790813147",
+      "amount": "124.883100281790813147",
+      "amount_before_aggregator_fee": "124.895589840774890636",
+      "aggregator_fee_amount_wei": "12489558984077489",
+      "observed_at": "2026-12-04T20:43:23.000Z",
+      "fetched_at": "2026-12-04T20:43:29.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -95,13 +93,15 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26559218",
-        "block_hash": "0x3ac1cb09dd131a14c7f1aed0cd384b7c5fe44b41f786cd9fa141118f63dbec37",
+        "block_number": "26559258",
+        "block_hash": "0x4d22e05ce9a9fb949760f6b26eed04b17657e038c9e541d0ca5423c7d45f71de",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
-          "uniswapv3"
+          "curvestablefactory",
+          "uniswapv3",
+          "wsteth"
         ],
-        "response_sha256": "b74a85045aedc8e375a07075b81c4c5366509e917818ae862cb21c25c9101454"
+        "response_sha256": "5978fcfbd3d89ef49c7dde2dfc01ed7c969dcad65962ef369f9cf1a1bba55592"
       }
     }
   ]
