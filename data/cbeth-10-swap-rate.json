@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.441673130093323968",
+  "amount": "11.437657122407180416",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11441673130093323968",
-  "unit_rate": "1.144167313009332396",
+  "amount_out_wei": "11437657122407180416",
+  "unit_rate": "1.143765712240718041",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2026-12-04T04:09:36.000Z",
-  "fetched_at": "2026-12-04T04:09:36.000Z",
-  "generated_at": "2026-12-04T04:09:37.000Z",
-  "valid_until": "2026-12-04T04:24:36.000Z",
+  "observed_at": "2026-12-04T04:17:36.000Z",
+  "fetched_at": "2026-12-04T04:17:36.000Z",
+  "generated_at": "2026-12-04T04:17:37.000Z",
+  "valid_until": "2026-12-04T04:32:36.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,29 +35,27 @@
     "rpc_url": null,
     "exchanges": [
       "aero-cl",
-      "aerodrome-cl-2",
-      "flux-prop",
-      "hanji",
-      "lunarbase"
+      "solidly-v3",
+      "uniswapv3"
     ],
-    "response_sha256": "3ca81c8f1c04f3ef45b20a6350b02311a2896ac51a12bb78ff9dae44667e20c3"
+    "response_sha256": "ef999f104758838f4626628f7ea9a54691bd644ed1913be67814b23301a81811"
   },
   "coverage": {
-    "available": 2,
+    "available": 1,
     "expected": 2,
-    "partial": false
+    "partial": true
   },
   "quotes": [
     {
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11441673130093323968",
-      "amount": "11.441673130093323968",
-      "amount_before_aggregator_fee": "11.441673130093323968",
+      "amount_out_wei": "11437657122407180416",
+      "amount": "11.437657122407180416",
+      "amount_before_aggregator_fee": "11.437657122407180416",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-04T04:09:36.000Z",
-      "fetched_at": "2026-12-04T04:09:36.000Z",
+      "observed_at": "2026-12-04T04:17:36.000Z",
+      "fetched_at": "2026-12-04T04:17:36.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -71,43 +69,16 @@
         "rpc_url": null,
         "exchanges": [
           "aero-cl",
-          "aerodrome-cl-2",
-          "flux-prop",
-          "hanji",
-          "lunarbase"
+          "solidly-v3",
+          "uniswapv3"
         ],
-        "response_sha256": "3ca81c8f1c04f3ef45b20a6350b02311a2896ac51a12bb78ff9dae44667e20c3"
+        "response_sha256": "ef999f104758838f4626628f7ea9a54691bd644ed1913be67814b23301a81811"
       }
     },
     {
       "provider": "velora",
-      "status": "ok",
-      "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11436570097524630492",
-      "amount": "11.436570097524630492",
-      "amount_before_aggregator_fee": "11.437713868911521644",
-      "aggregator_fee_amount_wei": "1143771386891152",
-      "observed_at": "2026-12-04T04:09:36.000Z",
-      "fetched_at": "2026-12-04T04:09:36.000Z",
-      "source": {
-        "type": "dex_aggregator",
-        "provider": "velora",
-        "chain_id": 8453,
-        "endpoint": "https://api.velora.xyz/prices?srcToken=0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22&destToken=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amount=10000000000000000000&srcDecimals=18&destDecimals=18&side=SELL&network=8453&version=6.2",
-        "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
-        "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "source_time_basis": "source_block_timestamp",
-        "block_number": "65835003",
-        "block_hash": "0x03023e9162a2e2e5fca9427b054aa21c70fa1dde123e463a1573d7454e43b86a",
-        "rpc_url": "https://base-rpc.publicnode.com",
-        "exchanges": [
-          "aerocl",
-          "aerodromeslipstream",
-          "maverickv2",
-          "uniswapv3"
-        ],
-        "response_sha256": "12281bd1fa9e9e29c3a19b5f6103335c18d1240fd9a2bece47b84abf064479f8"
-      }
+      "status": "unavailable",
+      "error": "source_stale_or_future"
     }
   ]
 }
