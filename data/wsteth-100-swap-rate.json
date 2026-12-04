@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "124.978969962267253761",
+  "amount": "124.960200664270160498",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "124978969962267253761",
-  "unit_rate": "1.249789699622672537",
+  "amount_out_wei": "124960200664270160498",
+  "unit_rate": "1.249602006642701604",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-04T09:10:10.000Z",
-  "fetched_at": "2026-12-04T09:10:10.000Z",
-  "generated_at": "2026-12-04T09:10:10.000Z",
-  "valid_until": "2026-12-04T09:25:10.000Z",
+  "observed_at": "2026-12-04T09:14:09.000Z",
+  "fetched_at": "2026-12-04T09:14:09.000Z",
+  "generated_at": "2026-12-04T09:14:09.000Z",
+  "valid_until": "2026-12-04T09:29:09.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,11 +35,13 @@
     "rpc_url": null,
     "exchanges": [
       "aero-cl",
+      "curve-stable-plain",
       "ekubo-v3",
+      "lido",
       "uniswap-v4",
       "uniswapv3"
     ],
-    "response_sha256": "ee5f00a8a10fed1b0981e5cc44ce973c8b7f7f890d6bd3c5aae114b418333e9a"
+    "response_sha256": "08a3de8db18b3b90bbff7007675bafadad0312b75da1275641bd9377ad12cad7"
   },
   "coverage": {
     "available": 2,
@@ -51,12 +53,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124978969962267253761",
-      "amount": "124.978969962267253761",
-      "amount_before_aggregator_fee": "124.978969962267253761",
+      "amount_out_wei": "124960200664270160498",
+      "amount": "124.960200664270160498",
+      "amount_before_aggregator_fee": "124.960200664270160498",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-04T09:10:10.000Z",
-      "fetched_at": "2026-12-04T09:10:10.000Z",
+      "observed_at": "2026-12-04T09:14:09.000Z",
+      "fetched_at": "2026-12-04T09:14:09.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -70,23 +72,25 @@
         "rpc_url": null,
         "exchanges": [
           "aero-cl",
+          "curve-stable-plain",
           "ekubo-v3",
+          "lido",
           "uniswap-v4",
           "uniswapv3"
         ],
-        "response_sha256": "ee5f00a8a10fed1b0981e5cc44ce973c8b7f7f890d6bd3c5aae114b418333e9a"
+        "response_sha256": "08a3de8db18b3b90bbff7007675bafadad0312b75da1275641bd9377ad12cad7"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124966389565972013779",
-      "amount": "124.966389565972013779",
-      "amount_before_aggregator_fee": "124.978887454717485528",
-      "aggregator_fee_amount_wei": "12497888745471749",
-      "observed_at": "2026-12-04T09:09:59.000Z",
-      "fetched_at": "2026-12-04T09:10:10.000Z",
+      "amount_out_wei": "124947561794795283258",
+      "amount": "124.947561794795283258",
+      "amount_before_aggregator_fee": "124.960057800575340792",
+      "aggregator_fee_amount_wei": "12496005780057534",
+      "observed_at": "2026-12-04T09:13:59.000Z",
+      "fetched_at": "2026-12-04T09:14:09.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -95,17 +99,20 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26555800",
-        "block_hash": "0x93cf008520d35691c855ef2eb9b01deaa6c769186ed83ec0ae3d0efd9c951cf1",
+        "block_number": "26555820",
+        "block_hash": "0xbf45a450caa9b402840c20bfe9502d003c60a141bd12fd0e297f92b1cea544d7",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
           "aerocl",
+          "curvestablefactory",
+          "curvestableplain",
           "ekubov3",
           "metric-v1",
           "uniswapv3",
-          "uniswapv4"
+          "uniswapv4",
+          "wsteth"
         ],
-        "response_sha256": "bdd498ff85151b9200737943ceb14b994a75b6d5781d39479b03714033c36f91"
+        "response_sha256": "dff367be6ecb72a6558e4461e65d18069a55137b8b37dca1395b5ea45d1ef425"
       }
     }
   ]
