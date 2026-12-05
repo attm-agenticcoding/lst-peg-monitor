@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.405168668836411008",
+  "amount": "11.403716015254233344",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11405168668836411008",
-  "unit_rate": "1.140516866883641100",
+  "amount_out_wei": "11403716015254233344",
+  "unit_rate": "1.140371601525423334",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2026-12-05T20:59:41.000Z",
-  "fetched_at": "2026-12-05T20:59:42.000Z",
-  "generated_at": "2026-12-05T20:59:42.000Z",
-  "valid_until": "2026-12-05T21:14:41.000Z",
+  "observed_at": "2026-12-05T21:07:41.000Z",
+  "fetched_at": "2026-12-05T21:07:41.000Z",
+  "generated_at": "2026-12-05T21:07:42.000Z",
+  "valid_until": "2026-12-05T21:22:41.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -34,9 +34,10 @@
     "block_hash": null,
     "rpc_url": null,
     "exchanges": [
-      "aero-cl"
+      "aero-cl",
+      "quickswap-v4"
     ],
-    "response_sha256": "c7c1cdcefbad005eb5d646db113b001df2d634de160127c2421f51b9336e96a6"
+    "response_sha256": "5e38c2801f8438a6430ff876d5a858079ce0cc5e2d11a843b7ebf810fecd8a0a"
   },
   "coverage": {
     "available": 2,
@@ -48,12 +49,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11405168668836411008",
-      "amount": "11.405168668836411008",
-      "amount_before_aggregator_fee": "11.405168668836411008",
+      "amount_out_wei": "11403716015254233344",
+      "amount": "11.403716015254233344",
+      "amount_before_aggregator_fee": "11.403716015254233344",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-05T20:59:41.000Z",
-      "fetched_at": "2026-12-05T20:59:42.000Z",
+      "observed_at": "2026-12-05T21:07:41.000Z",
+      "fetched_at": "2026-12-05T21:07:41.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -66,21 +67,22 @@
         "block_hash": null,
         "rpc_url": null,
         "exchanges": [
-          "aero-cl"
+          "aero-cl",
+          "quickswap-v4"
         ],
-        "response_sha256": "c7c1cdcefbad005eb5d646db113b001df2d634de160127c2421f51b9336e96a6"
+        "response_sha256": "5e38c2801f8438a6430ff876d5a858079ce0cc5e2d11a843b7ebf810fecd8a0a"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11403900299126930057",
-      "amount": "11.403900299126930057",
-      "amount_before_aggregator_fee": "11.405040803207250782",
-      "aggregator_fee_amount_wei": "1140504080320725",
-      "observed_at": "2026-12-05T20:59:42.000Z",
-      "fetched_at": "2026-12-05T20:59:42.000Z",
+      "amount_out_wei": "11402433504727170437",
+      "amount": "11.402433504727170437",
+      "amount_before_aggregator_fee": "11.403573862113381775",
+      "aggregator_fee_amount_wei": "1140357386211338",
+      "observed_at": "2026-12-05T21:07:41.000Z",
+      "fetched_at": "2026-12-05T21:07:41.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -89,15 +91,15 @@
         "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "66570032",
-        "block_hash": "0xac817f24b890b2be8e3ed477d845977724e01c8ab44d204421475b6d3672f6ee",
+        "block_number": "66572431",
+        "block_hash": "0x398391e351922c2d61c09bb988b0fe5cf5c195bfd28a480d715e00788871eee3",
         "rpc_url": "https://base-rpc.publicnode.com",
         "exchanges": [
           "aerocl",
-          "metric-v1",
-          "quickswapv4"
+          "quickswapv4",
+          "uniswapv3"
         ],
-        "response_sha256": "8df19f78debd5372df9f236c0ab3072c86f22264f603cbdefb7769d9563a313a"
+        "response_sha256": "d3d8ab84083d515c5c99bb985a1f38ed0bef0d6042f172ccb533d2e8d95e9ba7"
       }
     }
   ]
