@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "124.762760391722516111",
+  "amount": "124.761512381858680813",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "124762760391722516111",
-  "unit_rate": "1.247627603917225161",
+  "amount_out_wei": "124761512381858680813",
+  "unit_rate": "1.247615123818586808",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-06T18:16:08.000Z",
-  "fetched_at": "2026-12-06T18:16:08.000Z",
-  "generated_at": "2026-12-06T18:16:08.000Z",
-  "valid_until": "2026-12-06T18:31:08.000Z",
+  "observed_at": "2026-12-06T18:24:08.000Z",
+  "fetched_at": "2026-12-06T18:24:08.000Z",
+  "generated_at": "2026-12-06T18:24:08.000Z",
+  "valid_until": "2026-12-06T18:39:08.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,9 +35,10 @@
     "rpc_url": null,
     "exchanges": [
       "curve-stable-plain",
-      "lido"
+      "lido",
+      "uniswapv3"
     ],
-    "response_sha256": "9ae746791963568398eceb487d6964643bf65d44d00dbc0b9f0d50fcf4f83f12"
+    "response_sha256": "d44260b834a6f48fb65e5fd08abc344a57c25a5e3c98f6adafed4a3dda855a11"
   },
   "coverage": {
     "available": 2,
@@ -49,12 +50,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124762760391722516111",
-      "amount": "124.762760391722516111",
-      "amount_before_aggregator_fee": "124.762760391722516111",
+      "amount_out_wei": "124761512381858680813",
+      "amount": "124.761512381858680813",
+      "amount_before_aggregator_fee": "124.761512381858680813",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-06T18:16:08.000Z",
-      "fetched_at": "2026-12-06T18:16:08.000Z",
+      "observed_at": "2026-12-06T18:24:08.000Z",
+      "fetched_at": "2026-12-06T18:24:08.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -68,21 +69,22 @@
         "rpc_url": null,
         "exchanges": [
           "curve-stable-plain",
-          "lido"
+          "lido",
+          "uniswapv3"
         ],
-        "response_sha256": "9ae746791963568398eceb487d6964643bf65d44d00dbc0b9f0d50fcf4f83f12"
+        "response_sha256": "d44260b834a6f48fb65e5fd08abc344a57c25a5e3c98f6adafed4a3dda855a11"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "124750282026982882562",
-      "amount": "124.750282026982882562",
-      "amount_before_aggregator_fee": "124.762758302813163878",
-      "aggregator_fee_amount_wei": "12476275830281316",
-      "observed_at": "2026-12-06T18:15:59.000Z",
-      "fetched_at": "2026-12-06T18:16:08.000Z",
+      "amount_out_wei": "124749034123313442352",
+      "amount": "124.749034123313442352",
+      "amount_before_aggregator_fee": "124.761510274340876440",
+      "aggregator_fee_amount_wei": "12476151027434088",
+      "observed_at": "2026-12-06T18:23:59.000Z",
+      "fetched_at": "2026-12-06T18:24:08.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -91,15 +93,16 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26572889",
-        "block_hash": "0x539f0d87cde7469142a3503022bdbd22fc263b9ecccde85b0a532e82d0109f10",
+        "block_number": "26572929",
+        "block_hash": "0x17bffee0a045163147d9d84632e92c07bf1abd2979fdcc07cc0ba763b962dff3",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
           "curvestablefactory",
           "curvestableplain",
+          "uniswapv3",
           "wsteth"
         ],
-        "response_sha256": "cfa9f1102b5464df9f89995f925916d6764ddbe3de0f4982b15c054c04918546"
+        "response_sha256": "cba8286f1422ba1765ab58764504ab423e9d01dae300669e5a3198bbaf8f702a"
       }
     }
   ]
