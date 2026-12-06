@@ -340,7 +340,7 @@
   },
   "refresh": {
     "mode": "twice-daily",
-    "state": "running",
+    "state": "error",
     "scheduleUtc": [
       "00:00",
       "12:00"
@@ -349,19 +349,12 @@
     "maxSourceAgeSeconds": 5400,
     "maxOperationalAgeSeconds": 48600,
     "lastSuccessAt": "2026-12-02T12:13:07Z",
-    "lease": {
-      "runId": "542784e5-4c19-447a-8f20-60e7ae570397",
-      "acquiredAtEpoch": 1796515260,
-      "expiresAtEpoch": 1796517360,
-      "trigger": "relay-dispatch",
-      "rpcCallBudget": 256,
-      "requestKey": "2026-12-06T00:00:00Z"
-    },
-    "error": null,
+    "lease": null,
+    "error": "bounded RPC budget cannot cover event headers and final checks",
     "attemptAt": "2026-12-06T00:01:00Z",
     "trigger": "relay-dispatch",
     "attemptDay": "2026-10-08",
-    "finishedAt": "2026-12-05T12:08:02Z",
+    "finishedAt": "2026-12-06T00:02:33Z",
     "accessBlocked": false,
     "manualAttemptIds": [
       "manual-20261007-diagnostic-fb355c4d",
