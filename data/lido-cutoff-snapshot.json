@@ -340,7 +340,7 @@
   },
   "refresh": {
     "mode": "twice-daily",
-    "state": "error",
+    "state": "running",
     "scheduleUtc": [
       "00:00",
       "12:00"
@@ -349,9 +349,16 @@
     "maxSourceAgeSeconds": 5400,
     "maxOperationalAgeSeconds": 48600,
     "lastSuccessAt": "2026-12-02T12:13:07Z",
-    "lease": null,
-    "error": "bounded RPC budget cannot cover event headers and final checks",
-    "attemptAt": "2026-12-06T12:02:11Z",
+    "lease": {
+      "runId": "a9d0a090-9f2e-4405-a171-60d93d62b9e9",
+      "acquiredAtEpoch": 1796601686,
+      "expiresAtEpoch": 1796603786,
+      "trigger": "relay-dispatch",
+      "rpcCallBudget": 256,
+      "requestKey": "2026-12-07T00:00:00Z"
+    },
+    "error": null,
+    "attemptAt": "2026-12-07T00:01:26Z",
     "trigger": "relay-dispatch",
     "attemptDay": "2026-10-08",
     "finishedAt": "2026-12-06T12:06:07Z",
@@ -374,6 +381,6 @@
     "lastManualRequestId": "manual-20261022-pruned-catchup-04",
     "lastSuccessSnapshotAsOf": "2026-12-02T11:47:35Z",
     "runId": "721ac468-cc18-4e40-954c-5ea4a70bffd9",
-    "attemptSlot": "2026-12-06T12:00:00Z"
+    "attemptSlot": "2026-12-07T00:00:00Z"
   }
 }
