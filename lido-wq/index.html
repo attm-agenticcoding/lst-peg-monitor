@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lido 提币队列</title>
+<meta name="claude:search" content="实时 Lido 提币队列看板：直接读以太坊链上数据和 Lido 官方估算接口，显示现在提 stETH 要等多久、队列里排了多少、最老的请求等了多久、近 7 天的 finalize 用时、协议缓冲与未 finalize 金额的历史走势，以及过去 24 小时的提币地址。报纸图表版式，白底黑字配红色标签。相当于 Dune 上 Lido Withdrawal Queue Stats 看板的免会员版。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newspaper graphics desk — calm, exact, the finding first
+   IDEA: the leader page of a weekly, reporting the queue like a departures notice
+   PICTURE: buffer vs queued stETH over time, large in the first screen
+   COLOUR+TYPE: white/ink, red tab and red for the queue, slate for the buffer; Source Serif 4 + Inter
+   LAYOUT: red tab, full-width headline, figures on one ruled baseline, chart, then the detail */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8eef2);--mut:light-dark(#5a6670,#98a7b1);--red:light-dark(#e3120b,#ff5b50);--sl:light-dark(#2e6f8e,#62aacd);--sl2:light-dark(#b9d3df,#24485a);--pan:light-dark(#e3ecf0,#17242b);--rule:light-dark(#d3dce1,#2b3b44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4","Songti SC",Georgia,serif;font-weight:600;text-wrap:balance;margin:0}
+h2{font-size:24px;line-height:1.2}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}a{color:var(--sl)}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sl);outline-offset:2px}
+@media(max-width:420px){.kpi{padding-inline:10px}.kpi .v small{display:block;margin:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.tab{background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;letter-spacing:.02em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl label{font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.ctl input{width:7.5em;min-height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--rule);background:var(--bg);text-align:right}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:progress}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.hed{padding:26px 0 8px}
+.hed h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;max-width:22em}
+.dek{font-size:17px;max-width:46em;margin:14px 0 0}
+.stamp{font-size:13px;margin-top:12px}
+</style>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+ <div class="top">
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="tab">Lido 提币队列</span><span class="mut" style="font-size:14px">链上实时数据 · 无需 Dune 会员</span></div>
+  <div class="ctl">
+   <label for="amt">我要提</label><input id="amt" type="number" inputmode="decimal" min="0.1" step="any" value="100"><span class="mut" style="font-size:14px">stETH</span>
+   <button id="go" class="btn" type="button">刷新</button>
+  </div>
+ </div>
+ <div class="hed">
+  <h1 id="h1">正在读取链上数据…</h1>
+  <p class="dek" id="dek">从以太坊公共节点读取 Lido 提币队列合约、协议缓冲和 Lido 官方等待时间估算。</p>
+  <div class="stamp mut" id="stamp">&nbsp;</div>
+ </div>
+</div></header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:10px;overflow:hidden}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1180px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.kpi{padding:14px 16px 16px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);margin-left:-1px}
+.kpi .k{font-size:13px;color:var(--mut)}
+.kpi .v{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.15;margin:4px 0 2px;white-space:nowrap}
+.kpi .v small{font-size:15px;font-family:Inter,system-ui,sans-serif;font-weight:500;margin-left:3px;color:var(--mut)}
+.kpi .s{font-size:13px;color:var(--mut)}
+.kpi.hot .v{color:var(--red)}
+</style>
+<section class="band" style="padding-top:8px;padding-bottom:8px"><div class="wrap">
+ <div class="kpis" id="kpis">
+  <div class="kpi hot"><div class="k" id="k-eta-l">Lido 官方预计等待</div><div class="v num" id="k-eta">—</div><div class="s" id="k-eta-s">读取中</div></div>
+  <div class="kpi"><div class="k">队列中待处理</div><div class="v num" id="k-q">—</div><div class="s" id="k-q-s">&nbsp;</div></div>
+  <div class="kpi"><div class="k">最老请求已等待</div><div class="v num" id="k-old">—</div><div class="s" id="k-old-s">&nbsp;</div></div>
+  <div class="kpi"><div class="k">近 7 天实际用时</div><div class="v num" id="k-7d">—</div><div class="s" id="k-7d-s">&nbsp;</div></div>
+  <div class="kpi"><div class="k">协议缓冲</div><div class="v num" id="k-buf">—</div><div class="s" id="k-buf-s">&nbsp;</div></div>
+  <div class="kpi"><div class="k">过去 24 小时新增请求</div><div class="v num" id="k-24">—</div><div class="s" id="k-24-s">&nbsp;</div></div>
+ </div>
+</div></section>
+
+<style>
+.sec{border-top:1px solid var(--rule);padding-top:18px}
+.sechd{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between;margin-bottom:6px}
+.sechd p{margin:6px 0 0;max-width:52em}
+.seg{display:inline-flex;border:1px solid var(--rule)}
+.seg button{min-height:40px;min-width:52px;padding:6px 12px;border:0;background:transparent;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:8px 10px;font-size:13px;line-height:1.45;min-width:150px;display:none;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.tip b{font-weight:600}
+.msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:20px}
+svg text{fill:var(--mut);font:12px Inter,system-ui,sans-serif}
+svg .gl{stroke:var(--rule);stroke-width:1}
+</style>
+<section class="band" style="padding-top:18px"><div class="wrap sec">
+ <div class="sechd">
+  <div><h2>协议手头的 ETH，够不够付队列</h2>
+  <p class="mut" style="font-size:15px">红线是还没 finalize 的 stETH，蓝色是协议缓冲（stETH 合约 + 提款金库 + 执行层奖励金库里的 ETH）。红线高出蓝色的部分，只能等验证者退出来补，这就是等待变长的原因。</p></div>
+  <div class="seg" id="range" role="group" aria-label="时间范围"><button type="button" data-r="30">30天</button><button type="button" data-r="90">90天</button><button type="button" data-r="365">1年</button><button type="button" data-r="all">全部</button></div>
+ </div>
+ <div class="legend"><span><i style="background:var(--red);height:3px;vertical-align:3px"></i>未 finalize 的 stETH</span><span><i style="background:var(--sl2)"></i>协议缓冲 ETH</span></div>
+ <div class="fig" id="f-hist" style="min-height:360px"><svg id="s-hist" aria-label="缓冲与队列历史"></svg><div class="tip" id="t-hist"></div><div class="msg" id="m-hist">读取历史数据…</div></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{margin-top:12px}
+.brow{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.brow .lab{white-space:nowrap}
+.brow .track{height:14px;background:var(--pan)}
+.brow .fill{height:100%;background:var(--red)}
+.brow .val{text-align:right}
+.brow .sub{grid-column:2/4;font-size:12px;color:var(--mut)}
+.how ol{padding-left:1.3em;margin:10px 0}.how li{margin:6px 0}
+.flags{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px;background:var(--pan);padding:14px 16px;margin-top:14px}
+.flags dt{color:var(--mut)}.flags dd{margin:0}
+.ok{color:var(--sl);font-weight:600}.bad{color:var(--red);font-weight:600}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap sec two">
+ <div>
+  <h2>现在排在队里的请求，按提交时间</h2>
+  <p class="mut" style="font-size:15px;margin:6px 0 0">队列先进先出。最上面是队头，下一次 oracle 报告最先处理它们。右侧累计数是“排在这一档之前（含）”的 stETH。</p>
+  <div class="bars" id="bars"><p class="mut">读取中…</p></div>
+ </div>
+ <div class="how">
+  <h2>等多久取决于什么</h2>
+  <ol>
+   <li><b>提交请求</b>：stETH 被销毁，换成一张 unstETH NFT，进入队列。超过 1,000 stETH 的请求会被拆成多张。</li>
+   <li><b>Finalize</b>：每天一次的 Accounting Oracle 报告（通常 UTC 12:20 左右）用缓冲里的 ETH 按顺序 finalize。缓冲够，最快第二天就能领；不够，就要让验证者退出，等信标链退出队列和 sweep，时间可能是几天到几周。</li>
+   <li><b>领取</b>：finalize 之后随时可以 claim，这一步不用排队。</li>
+  </ol>
+  <dl class="flags" id="flags"><dt>状态</dt><dd class="mut">读取中…</dd></dl>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap sec">
+ <div class="sechd">
+  <div><h2>每次 oracle 报告时，被 finalize 的请求实际等了多久</h2>
+  <p class="mut" style="font-size:15px">每根竖线是一次报告：顶端是这批里最早提交的请求（等得最久），底端是最晚提交的那笔。时间范围跟上面的图一致。</p></div>
+ </div>
+ <div class="legend"><span><i style="background:var(--sl)"></i>一次报告里请求的等待区间</span><span><i style="background:var(--red);height:3px;vertical-align:3px"></i>近 7 天中位数</span></div>
+ <div class="fig" id="f-wait" style="min-height:300px"><svg id="s-wait" aria-label="每次报告的等待时间"></svg><div class="tip" id="t-wait"></div><div class="msg" id="m-wait">读取中…</div></div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left}
+th{font-weight:500;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink)}
+td.r,th.r{text-align:right}
+.more{margin-top:12px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap sec">
+ <div class="sechd"><div><h2>过去 24 小时谁在提</h2><p class="mut" style="font-size:15px" id="w24-sub">按发起地址汇总，金额从大到小。</p></div></div>
+ <div class="scroll"><table class="stack" id="w24"><thead><tr><th>地址</th><th class="r">stETH</th><th class="r">请求笔数</th><th class="r">占比</th><th class="r">最近一笔</th></tr></thead><tbody><tr><td colspan="5" class="mut">读取中…</td></tr></tbody></table></div>
+ <button type="button" class="btn ghost more" id="w24-more" hidden>显示全部</button>
+</div></section>
+
+<style>
+.foot{font-size:14px}
+.foot details{border-top:1px solid var(--rule);padding:12px 0}
+.foot summary{cursor:pointer;font-weight:600;min-height:32px}
+.foot td,.foot th{font-size:13px;vertical-align:top}
+.rpc{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.rpc input{flex:1 1 280px;min-height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--rule);background:var(--bg)}
+</style>
+<footer class="band foot"><div class="wrap">
+ <details open><summary>数据从哪来</summary>
+  <p>页面打开时直接从以太坊读数据：Lido 提币队列合约 <code>0x889e…F9B1</code> 的 <code>getWithdrawalStatus</code>、<code>unfinalizedStETH</code> 和 <code>WithdrawalsFinalized</code> / <code>WithdrawalRequested</code> 事件；缓冲取 stETH 合约、提款金库、执行层奖励金库三个地址的 ETH 余额；历史走势通过 Multicall3 在历史区块上读取。“官方预计等待”来自 Lido 自己的 <code>wq-api.lido.fi</code>，就是 stake.lido.fi 提币页用的那个估算。</p>
+  <p class="mut" id="net">&nbsp;</p>
+ </details>
+ <details><summary>和 Dune 看板的对应关系</summary>
+  <div class="scroll"><table class="stack"><thead><tr><th>Dune 图表</th><th>Query</th><th>这里的算法</th></tr></thead><tbody>
+   <tr><td>Age of the Oldest Request / Amount in Queue</td><td>3137795 ← 3137746</td><td>队列里所有未 finalize 请求（lastFinalizedId+1 到 lastRequestId）的最长等待和金额合计</td></tr>
+   <tr><td>Pending Users Withdrawals: Time since Request</td><td>3137746</td><td>同一批请求，按提交时间分档画成条形图</td></tr>
+   <tr><td>7d Median / Average Time</td><td>2512083</td><td>近 7 个 UTC 日内的 finalize 事件覆盖的全部请求，等待时间按整小时截断，按笔数算中位数和平均数；另附按金额加权的平均</td></tr>
+   <tr><td>Withdrawers last 24h</td><td>2475389</td><td>最近 24 小时 WithdrawalRequested 事件按 requestor 汇总</td></tr>
+   <tr><td>Lido Protocol Buffer</td><td>2481449</td><td>stETH 合约 + 提款金库 + 执行层奖励金库的 ETH 余额（当前值直接读，历史值读历史区块）</td></tr>
+   <tr><td>Unfinalized amount dynamics</td><td>3640206</td><td>历史区块上的 unfinalizedStETH()，与“累计申请 − 累计 finalize”等价</td></tr>
+   <tr><td>（额外）Withdrawals Finalization Time Dynamics</td><td>2511584</td><td>每次 finalize 事件里最早与最晚请求的等待时间</td></tr>
+  </tbody></table></div>
+ </details>
+ <details><summary>数据源设置</summary>
+  <p class="mut">默认轮流使用免费公共节点（publicnode、nownodes、MEV Blocker、Blast、Pocket、Tenderly、dRPC），某个挂了会自动换下一个。如果你有自己的节点（Alchemy、Infura 等，需要支持 archive 和较大范围的 eth_getLogs），填在这里会优先使用，只存在这个浏览器里。</p>
+  <div class="rpc"><input id="rpc" type="url" placeholder="https://eth-mainnet.g.alchemy.com/v2/…" autocomplete="off" spellcheck="false"><button type="button" class="btn ghost" id="rpc-save">保存并刷新</button></div>
+ </details>
+</div></footer>
+
+<script>
+{
+// ---------- Lido withdrawal-queue data layer (keyless public RPCs) ----------
+const C={WQ:'0x889edc2edab5f40e902b864ad4d7ade8e412f9b1',STETH:'0xae7ab96520de3a18e5e111b5eaab095312d7fe84',
+ WV:'0xb9d7934878b5fb9610b3fe8a5e441e8fad7e293f',ELV:'0x388c818ca8b9251b393131c08a736a67ccb19297',MC:'0xca11bde05977b3631167028862be2a173976ca11',
+ T_FIN:'0x197874c72af6a06fb0aa4fab45fd39c7cb61ac0992159872dc3295207da7e9eb',
+ T_REQ:'0xf0cb471f23fb74ea44b8252eb1881a2dca546288d9f6e90d1a0e82fe0ed342ab',DEPLOY:17170000,HFLOOR:17280000};
+const S={lastReq:'0x19c2b4c3',lastFin:'0x4f069a13',unfSt:'0xd0fb84e8',unfN:'0xc2fc7aff',status:'0xb8c4b85a',
+ bunker:'0x2b95b781',paused:'0xb187bd26',buffered:'0x47b714e0',agg:'0x252dba42',bal:'0x4d2301cc',ts:'0x0f28c97d'};
+// public endpoints that answer browsers (CORS); logs = max eth_getLogs block span, archive = historical state
+const PROV=[
+ {id:'publicnode',url:'https://ethereum-rpc.publicnode.com',batch:20,logs:7000,archive:false},
+ {id:'nownodes',url:'https://public-eth.nownodes.io',batch:20,logs:1e9,archive:false},
+ {id:'mevblocker',url:'https://rpc.mevblocker.io',batch:10,logs:10000,archive:true},
+ {id:'blastapi',url:'https://eth-mainnet.public.blastapi.io',batch:10,logs:10,archive:true},
+ {id:'pocket',url:'https://eth.api.pocket.network',batch:10,logs:1000,archive:true},
+ {id:'tenderly',url:'https://gateway.tenderly.co/public/mainnet',batch:4,logs:1e9,archive:true},
+ {id:'drpc',url:'https://eth.drpc.org',batch:3,logs:100,archive:true}];
+const NET={used:new Set(),errors:[],calls:0,custom:''};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const hx=n=>'0x'+n.toString(16);
+const pad=x=>(typeof x==='string'?x.replace(/^0x/,''):x.toString(16)).padStart(64,'0');
+const word=(h,i)=>h.slice(64*i,64*i+64);
+const big=w=>BigInt('0x'+(w||'0'));
+const eth=b=>Number(b)/1e18;
+function provs(need,span){
+ const list=NET.custom?[{id:'custom',url:NET.custom,batch:10,logs:1e9,archive:true},...PROV]:PROV;
+ const now=Date.now();
+ const ok=list.filter(p=>(need==='archive'?p.archive:need==='logs'?p.logs>=span:true)&&!(p.down>now));
+ if(need==='logs')ok.sort((a,b)=>b.logs-a.logs);
+ return ok;
+}
+async function post(url,body,ms=25000){
+ const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);
+ try{NET.calls++;const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
+  const txt=await r.text();try{return JSON.parse(txt)}catch(e){throw new Error('HTTP '+r.status)}}
+ finally{clearTimeout(t)}
+}
+const isRate=r=>r&&r.error&&(r.error.code===-32005||r.error.code===429||/rate|limit exceeded|too many/i.test(r.error.message||''));
+async function send(p,part){
+ const body=part.map((c,k)=>({jsonrpc:'2.0',id:k,method:c[0],params:c[1]}));
+ for(let a=0;a<3;a++){
+  let j;try{j=await post(p.url,body.length===1?body[0]:body)}catch(e){if(a>=1){p.down=Date.now()+60000;throw new Error(p.id+': '+e.message)}await sleep(400);continue}
+  const arr=Array.isArray(j)?j:[j];
+  if(arr.some(isRate)){await sleep(800*(a+1));continue}
+  const out=[];for(const r of arr){if(r.error)throw new Error(p.id+': '+r.error.message);out[r.id]=r.result}
+  if(out.length!==part.length||out.some(x=>x===undefined))throw new Error(p.id+': incomplete batch');
+  return out;
+ }
+ p.down=Date.now()+20000;throw new Error(p.id+': rate limited');
+}
+async function group(calls,need,span,off=0){
+ let err,ps=provs(need,span);if(off&&ps.length){const k=off%ps.length;ps=ps.slice(k).concat(ps.slice(0,k))}
+ for(const p of ps){
+  try{const res=[];for(let i=0;i<calls.length;i+=p.batch){const r=await send(p,calls.slice(i,i+p.batch));r.forEach((v,k)=>res[i+k]=v)}
+   NET.used.add(p.id);return res}
+  catch(e){err=e;NET.errors.push(e.message)}
+ }
+ throw err||new Error('没有可用的 RPC');
+}
+async function pool(items,n,fn){let i=0;const run=async()=>{while(i<items.length){const k=i++;await fn(items[k],k)}};await Promise.all(Array.from({length:Math.min(n,items.length)},run))}
+// spread=true rotates the starting provider per group so archive work is shared across nodes; partial=true keeps going past failed groups
+async function rpc(calls,{need='latest',span=0,size=20,conc=3,progress,spread=false,partial=false}={}){
+ const out=new Array(calls.length);const gs=[];for(let i=0;i<calls.length;i+=size)gs.push(i);let done=0;
+ await pool(gs,conc,async(i,gi)=>{const n=Math.min(size,calls.length-i);
+  try{const r=await group(calls.slice(i,i+size),need,span,spread?gi:0);r.forEach((v,k)=>out[i+k]=v)}catch(e){if(!partial)throw e}
+  done+=n;progress&&progress(done,calls.length)});
+ return out;
+}
+// eth_getLogs on the WQ contract; falls back to 10k-block chunks when no wide-range node answers
+async function getLogs(topic,fromBlock,head){
+ const q=(f,t)=>['eth_getLogs',[{address:C.WQ,topics:[topic],fromBlock:hx(f),toBlock:t}]];
+ try{const [l]=await rpc([q(fromBlock,'latest')],{need:'logs',span:head-fromBlock});return l}
+ catch(e){if(head-fromBlock>3e6)throw e;const calls=[];for(let b=fromBlock;b<=head;b+=10000)calls.push(q(b,hx(Math.min(b+9999,head))));
+  return (await rpc(calls,{need:'logs',span:10000,size:10,conc:2})).flat()}
+}
+const call=(to,data,block='latest')=>['eth_call',[{to,data},block]];
+
+// ---- current state ----
+async function getState(){
+ const r=await rpc([call(C.WQ,S.lastReq),call(C.WQ,S.lastFin),call(C.WQ,S.unfSt),call(C.WQ,S.unfN),call(C.WQ,S.bunker),call(C.WQ,S.paused),
+  call(C.STETH,S.buffered),['eth_getBalance',[C.STETH,'latest']],['eth_getBalance',[C.WV,'latest']],['eth_getBalance',[C.ELV,'latest']],
+  ['eth_getBlockByNumber',['latest',false]]]);
+ const b=r[10];
+ return {lastReq:Number(big(r[0].slice(2))),lastFin:Number(big(r[1].slice(2))),unfSt:eth(big(r[2].slice(2))),unfN:Number(big(r[3].slice(2))),
+  bunker:big(r[4].slice(2))>0n,paused:big(r[5].slice(2))>0n,buffered:eth(big(r[6].slice(2))),
+  balSt:eth(BigInt(r[7])),balWV:eth(BigInt(r[8])),balELV:eth(BigInt(r[9])),head:parseInt(b.number,16),headTs:parseInt(b.timestamp,16)};
+}
+// ---- per-request status: amount, owner, request time, finalized/claimed ----
+async function getStatuses(ids,progress){
+ const CH=400,calls=[];
+ for(let i=0;i<ids.length;i+=CH){const part=ids.slice(i,i+CH);calls.push(call(C.WQ,S.status+pad(32)+pad(part.length)+part.map(pad).join('')))}
+ const res=await rpc(calls,{size:4,conc:3,progress:progress&&((d,t)=>progress(Math.min(d*CH,ids.length),ids.length))});
+ const out=new Map();
+ res.forEach((r,ci)=>{const h=r.slice(2);const n=parseInt(word(h,1),16);const base=ci*CH;
+  for(let j=0;j<n;j++){const o=2+6*j;out.set(ids[base+j],{id:ids[base+j],amt:eth(big(word(h,o))),owner:'0x'+word(h,o+2).slice(24),ts:parseInt(word(h,o+3),16),fin:word(h,o+4).endsWith('1'),claimed:word(h,o+5).endsWith('1')})}});
+ return out;
+}
+// ---- WithdrawalsFinalized history (one event per oracle report that finalized something) ----
+async function getFinLogs(fromBlock,head){
+ const logs=await getLogs(C.T_FIN,fromBlock,head);
+ return logs.map(l=>{const d=l.data.slice(2);return {from:parseInt(l.topics[1],16),to:parseInt(l.topics[2],16),eth:eth(big(word(d,0))),ts:parseInt(word(d,2),16),block:parseInt(l.blockNumber,16),tx:l.transactionHash}}).sort((a,b)=>a.from-b.from);
+}
+// ---- WithdrawalRequested in the last 24h ----
+async function getReq24h(head,headTs){
+ const logs=await getLogs(C.T_REQ,head-7500,head);
+ const cut=headTs-86400;
+ return logs.map(l=>{const bn=parseInt(l.blockNumber,16);const ts=l.blockTimestamp?parseInt(l.blockTimestamp,16):headTs-(head-bn)*12.05;
+  return {id:parseInt(l.topics[1],16),requestor:'0x'+l.topics[2].slice(26),amt:eth(big(word(l.data.slice(2),0))),ts,tx:l.transactionHash}}).filter(x=>x.ts>=cut);
+}
+// ---- archive history via Multicall3 aggregate: block time, unfinalized stETH, ETH balances of the 3 buffer contracts ----
+function aggData(calls){
+ const n=calls.length;let offs=[],tails=[],cur=n*32;
+ for(const [t,d] of calls){const db=d.replace(/^0x/,'');const len=db.length/2;const tuple=pad(t)+pad(64)+pad(len)+db.padEnd(Math.ceil(len/32)*64,'0');offs.push(pad(cur));tails.push(tuple);cur+=tuple.length/2}
+ return S.agg+pad(32)+pad(n)+offs.join('')+tails.join('');
+}
+function aggDecode(r){const h=r.slice(2);const w=i=>word(h,i);const base=parseInt(w(1),16)/32;const n=parseInt(w(base),16);const out=[];
+ for(let j=0;j<n;j++){const st=base+1+parseInt(w(base+1+j),16)/32;out.push(big(w(st+1)))}return out}
+const HIST_CALLS=aggData([[C.MC,S.ts],[C.WQ,S.unfSt],[C.MC,S.bal+pad(C.STETH)],[C.MC,S.bal+pad(C.WV)],[C.MC,S.bal+pad(C.ELV)],[C.WQ,S.unfN]]);
+async function getHistory(days,points,st,progress){
+ const ref=st.head-200000;
+ const [rb]=await rpc([['eth_getBlockByNumber',[hx(ref),false]]]);
+ const rate=200000/(st.headTs-parseInt(rb.timestamp,16)); // blocks per second
+ const step=days*86400/points;const blocks=[];
+ for(let k=points;k>=1;k--){const b=Math.round(st.head-rate*k*step);if(b>C.HFLOOR)blocks.push(b)}
+ const res=await rpc(blocks.map(b=>call(C.MC,HIST_CALLS,hx(b))),{need:'archive',size:10,conc:4,progress,spread:true,partial:true});
+ if(!res.some(Boolean))throw new Error('archive 节点都没有响应');
+ const out=res.filter(Boolean).map(r=>{const v=aggDecode(r);return {ts:Number(v[0]),unf:eth(v[1]),st:eth(v[2]),wv:eth(v[3]),elv:eth(v[4]),n:Number(v[5])}});
+ out.push({ts:st.headTs,unf:st.unfSt,st:st.balSt,wv:st.balWV,elv:st.balELV,n:st.unfN});
+ return out;
+}
+// ---- Lido's own ETA service (same one stake.lido.fi uses) ----
+async function lidoEta(amount){
+ const ac=new AbortController();setTimeout(()=>ac.abort(),15000);
+ const r=await fetch('https://wq-api.lido.fi/v2/request-time/calculate?amount='+encodeURIComponent(amount),{signal:ac.signal});
+ if(!r.ok)throw new Error('wq-api HTTP '+r.status);return r.json();
+}
+
+
+// ---------- UI ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(x,d=0)=>x==null||!isFinite(x)?'—':x.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const kfmt=v=>v>=1e6?nf(v/1e6,v%1e6?1:0)+'M':v>=1e4?nf(v/1e3,v>=1e5?0:1)+'k':nf(v);
+const pad2=n=>String(n).padStart(2,'0');
+const dt=(ts,y)=>{const d=new Date(ts*1000);return (y?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日 '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
+const md=ts=>{const d=new Date(ts*1000);return (d.getMonth()+1)+'/'+d.getDate()};
+const dur=h=>h<48?[nf(h,1),'小时']:[nf(h/24,1),'天'];
+const setV=(id,v,u)=>{const e=$(id);e.textContent=v;if(u){const s=document.createElement('small');s.textContent=u;e.appendChild(s)}};
+const short=a=>a.slice(0,6)+'…'+a.slice(-4);
+const store={get(k,d){try{const v=localStorage.getItem('lidowq.'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('lidowq.'+k,v)}catch(e){}}};
+const ETA_TYPES={buffer:'缓冲 ETH 已够，下一次每日报告即可处理',vaultsBalances:'靠提款金库和奖励金库的余额即可覆盖',rewardsVault:'靠执行层奖励即可覆盖',rewardsOnly:'靠奖励收入即可覆盖',validatorBalances:'靠已经在退出中的验证者余额覆盖',exitValidators:'缓冲不够，需要新的验证者退出',requestTimestampMargin:'请求太新，要等过安全间隔',bunker:'Bunker 模式下处理会推迟'};
+
+let ST=null,FIN=null,FINFROM=Infinity,EDGE=new Map(),HIST=null,ETA=null,STAT7=null,PEND=null,R24=null;
+let RANGE=store.get('range','90');if(!['30','90','365','all'].includes(RANGE))RANGE='90';let EDGEREADY=false;
+$('#amt').value=store.get('amt','100');
+NET.custom=store.get('rpc','');$('#rpc').value=NET.custom;
+
+function headline(){
+ if(!ST)return;
+ const gap=ST.unfSt-(ST.balSt+ST.balWV+ST.balELV);
+ if(ETA){
+  const days=ETA.ms/864e5,amt=$('#amt').value;
+  $('#h1').textContent=days<2?`现在提 ${amt} stETH，Lido 预计约 ${nf(days*24,0)} 小时后可以领 ETH`:`现在提 ${amt} stETH，Lido 预计要等约 ${nf(days,0)} 天才能领到 ETH`;
+ }else if(STAT7){const [a,u]=dur(STAT7.med);$('#h1').textContent=`近 7 天，Lido 提币请求的中位等待是 ${a} ${u}`}
+ $('#dek').textContent=gap>0
+  ?`队列里有 ${nf(ST.unfSt)} stETH 在排队，协议手头只有 ${nf(ST.unfSt-gap)} ETH，差 ${nf(gap)} ETH 要靠验证者退出补上。`
+  :`协议缓冲 ${nf(ST.balSt+ST.balWV+ST.balELV)} ETH 足以覆盖队列里的 ${nf(ST.unfSt)} stETH，下一次每日 oracle 报告就会处理。`;
+}
+function renderState(){
+ const buf=ST.balSt+ST.balWV+ST.balELV;
+ setV('#k-q',nf(ST.unfSt),'stETH');$('#k-q-s').textContent=nf(ST.unfN)+' 笔请求';
+ setV('#k-buf',nf(buf),'ETH');
+ $('#k-buf-s').textContent=ST.unfSt>0?'覆盖队列 '+nf(Math.min(buf/ST.unfSt,9.99)*100,0)+'%':'队列为空';
+ $('#stamp').textContent='数据时间 '+dt(ST.headTs,1)+'（本地时间，下同）· 区块 #'+nf(ST.head);
+ const f=$('#flags');f.innerHTML='';
+ const add=(k,v,cls)=>{const a=document.createElement('dt');a.textContent=k;const b=document.createElement('dd');b.textContent=v;if(cls)b.className=cls;f.append(a,b)};
+ add('提币功能',ST.paused?'已暂停':'正常',ST.paused?'bad':'ok');
+ add('Bunker 模式',ST.bunker?'开启（finalize 会推迟）':'未开启',ST.bunker?'bad':'ok');
+ add('缓冲构成',`stETH 合约 ${nf(ST.balSt)} · 提款金库 ${nf(ST.balWV)} · 奖励金库 ${nf(ST.balELV)} ETH`);
+ const gap=ST.unfSt-buf;add('缺口',gap>0?nf(gap)+' ETH，需验证者退出':'无',gap>0?'bad':'ok');
+ if(FIN&&FIN.length){const l=FIN[FIN.length-1];add('上次 finalize',`${dt(l.ts)} · ${nf(l.to-l.from+1)} 笔 / ${nf(l.eth)} ETH`);add('下次报告约',dt(l.ts+86400))}
+ headline();
+}
+
+async function loadEta(){
+ const a=parseFloat($('#amt').value);if(!(a>0)){$('#k-eta-s').textContent='输入金额后刷新';return}
+ store.set('amt',String(a));$('#k-eta-l').textContent=`提 ${nf(a,a<10?2:0)} stETH 预计等待`;
+ try{const j=await lidoEta(a);const ri=j.requestInfo||{};
+  ETA={ms:ri.finalizationIn,at:ri.finalizationAt,type:ri.type};
+  const [v,u]=dur(ETA.ms/36e5);setV('#k-eta',v,u);
+  $('#k-eta-s').textContent='约 '+dt(Date.parse(ETA.at)/1000)+' 可领 · '+(ETA_TYPES[ETA.type]||ETA.type||'');
+ }catch(e){ETA=null;setV('#k-eta','—');$('#k-eta-s').textContent='Lido 估算接口暂时读不到';}
+ headline();
+}
+
+async function loadPending(){
+ const ids=[];for(let i=ST.lastFin+1;i<=ST.lastReq;i++)ids.push(i);
+ if(!ids.length){PEND=[];setV('#k-old','0','小时');$('#k-old-s').textContent='队列为空';$('#bars').innerHTML='<p class="mut">队列是空的，新请求会在下一次报告处理。</p>';return}
+ const m=await getStatuses(ids,(d,t)=>{$('#bars').innerHTML='<p class="mut">读取请求 '+d+' / '+t+'…</p>'});
+ PEND=[...m.values()].filter(r=>!r.fin).sort((a,b)=>a.id-b.id);
+ const oldest=Math.min(...PEND.map(r=>r.ts));const [v,u]=dur((ST.headTs-oldest)/3600);
+ setV('#k-old',v,u);$('#k-old-s').textContent='提交于 '+dt(oldest);
+ drawBars();
+}
+function drawBars(){
+ if(!PEND)return;
+ const days=new Set(PEND.map(r=>new Date(r.ts*1000).toDateString())).size;
+ const six=days<=3;const key=r=>{const d=new Date(r.ts*1000);return six?d.getMonth()+'-'+d.getDate()+'-'+Math.floor(d.getHours()/6):d.toDateString()};
+ const lab=r=>{const d=new Date(r.ts*1000);const h=Math.floor(d.getHours()/6)*6;return six?`${d.getMonth()+1}/${d.getDate()} ${pad2(h)}–${pad2(h+6)}时`:`${d.getMonth()+1}月${d.getDate()}日`};
+ const g=[];for(const r of PEND){const k=key(r);let b=g[g.length-1];if(!b||b.k!==k){b={k,lab:lab(r),amt:0,n:0};g.push(b)}b.amt+=r.amt;b.n++}
+ const max=Math.max(...g.map(b=>b.amt));let cum=0;
+ $('#bars').innerHTML=g.map((b,i)=>{cum+=b.amt;return `<div class="brow"><span class="lab num">${esc(b.lab)}</span><span class="track"><span class="fill" style="display:block;width:${(b.amt/max*100).toFixed(1)}%"></span></span><span class="val num">${nf(b.amt)}</span><span class="sub num">${i===0?'队头 · ':''}${nf(b.n)} 笔 · 累计 ${nf(cum)} stETH</span></div>`}).join('');
+}
+
+async function loadFin(stats=true){
+ const days=RANGE==='all'?1e9:Math.max(+RANGE,9);
+ const from=RANGE==='all'?C.DEPLOY:Math.max(C.DEPLOY,ST.head-Math.ceil(days*7250));
+ if(!FIN||from<FINFROM){FIN=await getFinLogs(from,ST.head);FINFROM=from}
+ // 7d stats, same definition as Dune query 2512083
+ if(stats){const cut=Math.floor((ST.headTs-7*86400)/86400)*86400;
+ const rec=FIN.filter(f=>f.ts>=cut);
+ if(rec.length){
+  const lo=Math.min(...rec.map(f=>f.from)),hi=Math.max(...rec.map(f=>f.to));const ids=[];for(let i=lo;i<=hi;i++)ids.push(i);
+  const m=await getStatuses(ids);const hs=[];let w=0,wa=0;
+  for(const f of FIN){if(f.to<lo||f.from>hi)continue;for(let i=Math.max(f.from,lo);i<=Math.min(f.to,hi);i++){const r=m.get(i);if(!r)continue;const h=Math.floor((f.ts-r.ts)/3600);hs.push(h);w+=h*r.amt;wa+=r.amt}}
+  hs.sort((a,b)=>a-b);
+  STAT7={med:hs[Math.floor((hs.length-1)/2)],avg:hs.reduce((a,b)=>a+b,0)/hs.length,wavg:w/wa,n:hs.length};
+  const [v,u]=dur(STAT7.med);setV('#k-7d',v,u);$('#k-7d-s').textContent=`中位数 · 平均 ${nf(STAT7.avg,1)}h · 按金额加权 ${nf(STAT7.wavg,1)}h · ${nf(STAT7.n)} 笔`;
+ }else{STAT7=null;setV('#k-7d','—');$('#k-7d-s').textContent='近 7 天没有 finalize'}}
+ // edge requests of every report in range
+ const need=[];for(const f of FIN){if(!EDGE.has(f.from))need.push(f.from);if(!EDGE.has(f.to))need.push(f.to)}
+ if(need.length){const m=await getStatuses([...new Set(need)]);for(const [k,v] of m)EDGE.set(k,v)}
+ EDGEREADY=true;renderState();drawWait();
+}
+
+async function loadReq24(){
+ const rows=await getReq24h(ST.head,ST.headTs);
+ const by=new Map();for(const r of rows){let a=by.get(r.requestor);if(!a){a={addr:r.requestor,amt:0,n:0,last:0};by.set(r.requestor,a)}a.amt+=r.amt;a.n++;a.last=Math.max(a.last,r.ts)}
+ R24=[...by.values()].sort((a,b)=>b.amt-a.amt);const tot=rows.reduce((s,r)=>s+r.amt,0);R24.tot=tot;
+ setV('#k-24',nf(tot),'stETH');$('#k-24-s').textContent=`${nf(rows.length)} 笔 · ${nf(R24.length)} 个地址`;
+ $('#w24-sub').textContent=`按发起地址汇总，共 ${nf(R24.length)} 个地址、${nf(rows.length)} 笔、${nf(tot)} stETH。`;
+ drawTable(false);
+}
+function drawTable(all){
+ const list=all?R24:R24.slice(0,15);
+ $('#w24 tbody').innerHTML=list.length?list.map(a=>`<tr><td><a class="num" href="https://etherscan.io/address/${esc(a.addr)}" target="_blank" rel="noopener">${esc(short(a.addr))}</a></td><td class="r num">${nf(a.amt,a.amt<10?2:0)}</td><td class="r num">${nf(a.n)}</td><td class="r num">${nf(a.amt/R24.tot*100,1)}%</td><td class="r num">${esc(dt(a.last))}</td></tr>`).join(''):'<tr><td colspan="5" class="mut">过去 24 小时没有新请求</td></tr>';
+ const b=$('#w24-more');b.hidden=R24.length<=15;b.textContent=all?'只看前 15':'显示全部 '+R24.length+' 个';b.onclick=()=>drawTable(!all);
+}
+
+async function loadHist(){
+ const m=$('#m-hist');m.style.display='flex';m.textContent='读取历史区块…';$('#s-hist').innerHTML='';
+ const days=RANGE==='all'?(ST.headTs-1684108800)/86400-2:+RANGE;
+ const pts=RANGE==='30'?30:RANGE==='90'?90:RANGE==='365'?122:160;
+ HIST=await getHistory(days,pts,ST,(d,t)=>{m.textContent='读取历史区块 '+d+' / '+t+'…'});
+ m.style.display='none';drawHist();
+}
+const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v||1)));const n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p};
+function axes(W,H,m,x0,x1,ymax,yfmt){
+ let g='';const nt=H<260?3:4;
+ for(let i=0;i<=nt;i++){const v=ymax*i/nt,y=H-m.b-(H-m.t-m.b)*i/nt;g+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${yfmt(v)}</text>`}
+ const nx=W<520?3:6,lf=x1-x0>300*86400?(t=>{const d=new Date(t*1000);return (d.getFullYear()%100)+'/'+(d.getMonth()+1)}):md;for(let i=0;i<=nx;i++){const t=x0+(x1-x0)*i/nx,x=m.l+(W-m.l-m.r)*i/nx;g+=`<text x="${x}" y="${H-8}" text-anchor="${i===0?'start':i===nx?'end':'middle'}">${lf(t)}</text>`}
+ return g;
+}
+function tipAt(tip,fig,x,y,html){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,fw=fig.clientWidth;tip.style.left=Math.max(0,Math.min(fw-w,x+14>fw-w?x-w-14:x+14))+'px';tip.style.top=Math.max(0,y-20)+'px'}
+function drawHist(){
+ const s=$('#s-hist'),d=HIST;if(!d||!d.length)return;
+ const W=s.clientWidth,H=s.clientHeight,m={l:W<520?40:52,r:10,t:12,b:28};
+ const x0=d[0].ts,x1=d[d.length-1].ts,buf=p=>p.st+p.wv+p.elv;
+ const ymax=nice(Math.max(...d.map(p=>Math.max(p.unf,buf(p))))*1.05);
+ const X=t=>m.l+(t-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-v/ymax*(H-m.t-m.b);
+ const area='M'+d.map(p=>X(p.ts).toFixed(1)+','+Y(buf(p)).toFixed(1)).join('L')+`L${X(x1)},${Y(0)}L${X(x0)},${Y(0)}Z`;
+ const line='M'+d.map(p=>X(p.ts).toFixed(1)+','+Y(p.unf).toFixed(1)).join('L');
+ const last=d[d.length-1];
+ s.innerHTML=axes(W,H,m,x0,x1,ymax,kfmt)+`<path d="${area}" fill="var(--sl2)"/><path d="${line}" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${X(last.ts)}" cy="${Y(last.unf)}" r="4" fill="var(--red)"/><line id="hl" class="gl" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--ink);display:none"/>`;
+ const fig=$('#f-hist'),tip=$('#t-hist'),hl=s.querySelector('#hl');
+ s.onpointermove=e=>{const r=s.getBoundingClientRect(),px=e.clientX-r.left;let i=0,b=1e18;d.forEach((p,k)=>{const dd=Math.abs(X(p.ts)-px);if(dd<b){b=dd;i=k}});const p=d[i];
+  hl.setAttribute('x1',X(p.ts));hl.setAttribute('x2',X(p.ts));hl.style.display='';
+  tipAt(tip,fig,X(p.ts),e.clientY-r.top,`<b>${esc(dt(p.ts,1))}</b><br>未 finalize：<b>${nf(p.unf)}</b> stETH（${nf(p.n)} 笔）<br>缓冲：<b>${nf(buf(p))}</b> ETH<br><span class="mut">stETH ${nf(p.st)} · 金库 ${nf(p.wv)} · 奖励 ${nf(p.elv)}</span>`)};
+ s.onpointerleave=()=>{tip.style.display='none';hl.style.display='none'};
+}
+function drawWait(){
+ const s=$('#s-wait'),msg=$('#m-wait');if(!FIN||!ST||!EDGEREADY)return;
+ const t0=RANGE==='all'?0:ST.headTs-(+RANGE)*86400;
+ const ev=FIN.filter(f=>f.ts>=t0&&EDGE.has(f.from)&&EDGE.has(f.to)).map(f=>({f,hi:(f.ts-EDGE.get(f.from).ts)/3600,lo:(f.ts-EDGE.get(f.to).ts)/3600}));
+ if(!ev.length){msg.style.display='flex';msg.textContent='这个时间段内没有 finalize 事件';s.innerHTML='';return}
+ msg.style.display='none';
+ const W=s.clientWidth,H=s.clientHeight,m={l:W<520?40:52,r:10,t:12,b:28};
+ const x0=Math.max(t0,ev[0].f.ts-43200),x1=ST.headTs;const ymaxH=Math.max(...ev.map(e=>e.hi));const useD=ymaxH>96;const U=useD?24:1;
+ const ymax=nice(ymaxH/U*1.05);const X=t=>m.l+(t-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/U/ymax*(H-m.t-m.b);
+ const sw=Math.max(1.2,Math.min(7,(W-m.l-m.r)/ev.length*.55));
+ let g=axes(W,H,m,x0,x1,ymax,v=>nf(v,v<10&&ymax<10?1:0)+(useD?'天':'h'));
+ g+=ev.map(e=>`<line x1="${X(e.f.ts).toFixed(1)}" x2="${X(e.f.ts).toFixed(1)}" y1="${Y(e.hi).toFixed(1)}" y2="${Math.max(Y(e.lo),Y(e.hi)+1.5).toFixed(1)}" stroke="var(--sl)" stroke-width="${sw}" stroke-linecap="butt"/>`).join('');
+ if(STAT7){const y=Y(STAT7.med);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 4"/>`}
+ s.innerHTML=g;
+ const fig=$('#f-wait'),tip=$('#t-wait');
+ s.onpointermove=e=>{const r=s.getBoundingClientRect(),px=e.clientX-r.left;let i=0,b=1e18;ev.forEach((p,k)=>{const dd=Math.abs(X(p.f.ts)-px);if(dd<b){b=dd;i=k}});const p=ev[i];const [a,u]=dur(p.hi),[c,v]=dur(p.lo);
+  tipAt(tip,fig,X(p.f.ts),e.clientY-r.top,`<b>${esc(dt(p.f.ts,1))}</b><br>finalize ${nf(p.f.to-p.f.from+1)} 笔 / ${nf(p.f.eth)} ETH<br>最久等了 <b>${a} ${u}</b><br>最短等了 <b>${c} ${v}</b>`)};
+ s.onpointerleave=()=>{tip.style.display='none'};
+}
+
+function setRange(r){RANGE=r;store.set('range',r);for(const b of document.querySelectorAll('#range button'))b.setAttribute('aria-pressed',String(b.dataset.r===r))}
+const safe=(p,fail)=>p.catch(e=>{console.error(e);fail&&fail(e)});
+function netNote(){$('#net').textContent=`本次用到的节点：${[...NET.used].join('、')||'—'} · 共 ${NET.calls} 次请求`+(NET.errors.length?` · 自动切换过 ${NET.errors.length} 次（最近：${NET.errors[NET.errors.length-1].slice(0,90)}）`:'')}
+async function refresh(){
+ const go=$('#go');go.disabled=true;go.textContent='读取中…';
+ try{ST=await getState();FIN=null;FINFROM=Infinity;renderState();
+  await Promise.all([
+   safe(loadEta()),
+   safe(loadPending(),()=>{$('#bars').innerHTML='<p class="mut">读取队列失败，稍后点“刷新”重试。</p>'}),
+   safe(loadFin(),()=>{$('#k-7d-s').textContent='读取失败';$('#m-wait').textContent='读取失败，稍后重试'}),
+   safe(loadReq24(),()=>{$('#k-24-s').textContent='读取失败';$('#w24 tbody').innerHTML='<tr><td colspan="5" class="mut">读取失败，稍后重试</td></tr>'}),
+   safe(loadHist(),e=>{$('#m-hist').textContent='历史数据读取失败（archive 节点限流），稍后重试'})]);
+ }catch(e){console.error(e);$('#h1').textContent='暂时连不上以太坊公共节点';$('#dek').textContent='稍后点“刷新”重试，或在页面底部“数据源设置”里填自己的 RPC。（'+String(e.message||e).slice(0,120)+'）'}
+ go.disabled=false;go.textContent='刷新';netNote();
+}
+setRange(RANGE);
+for(const b of document.querySelectorAll('#range button'))b.onclick=()=>{if(b.dataset.r===RANGE||!ST)return;setRange(b.dataset.r);safe(loadHist(),()=>{$('#m-hist').textContent='历史数据读取失败，稍后重试'}).then(netNote);safe(loadFin(false)).then(()=>{drawWait();netNote()})};
+$('#go').onclick=refresh;
+let et;$('#amt').oninput=()=>{clearTimeout(et);et=setTimeout(()=>{if(ST)loadEta()},700)};
+$('#amt').onkeydown=e=>{if(e.key==='Enter')refresh()};
+$('#rpc-save').onclick=()=>{NET.custom=$('#rpc').value.trim();store.set('rpc',NET.custom);for(const p of PROV)p.down=0;refresh()};
+const ro=new ResizeObserver(()=>{drawHist();drawWait()});ro.observe($('#f-hist'));ro.observe($('#f-wait'));
+refresh();
+}
+</script>
+</body>
+</html>
