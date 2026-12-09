@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "125.057440446193406732",
+  "amount": "125.088476027733082469",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "125057440446193406732",
-  "unit_rate": "1.250574404461934067",
+  "amount_out_wei": "125088476027733082469",
+  "unit_rate": "1.250884760277330824",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-09T22:33:07.000Z",
-  "fetched_at": "2026-12-09T22:33:07.000Z",
-  "generated_at": "2026-12-09T22:33:07.000Z",
-  "valid_until": "2026-12-09T22:48:07.000Z",
+  "observed_at": "2026-12-09T22:41:08.000Z",
+  "fetched_at": "2026-12-09T22:41:08.000Z",
+  "generated_at": "2026-12-09T22:41:08.000Z",
+  "valid_until": "2026-12-09T22:56:08.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,11 +35,10 @@
     "rpc_url": null,
     "exchanges": [
       "curve-stable-plain",
-      "ekubo-v3",
       "fluid-dex-t1",
       "lido"
     ],
-    "response_sha256": "7570dbab4370fbf4f03179b193898a4a4a0c0f95d498a5f228e6ec8d9c1a9409"
+    "response_sha256": "bd373d18399e99af4fb68db02cfdcbe8c42b60f1729d2c181657cee3f480ca46"
   },
   "coverage": {
     "available": 2,
@@ -51,12 +50,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "125057440446193406732",
-      "amount": "125.057440446193406732",
-      "amount_before_aggregator_fee": "125.057440446193406732",
+      "amount_out_wei": "125088476027733082469",
+      "amount": "125.088476027733082469",
+      "amount_before_aggregator_fee": "125.088476027733082469",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-09T22:33:07.000Z",
-      "fetched_at": "2026-12-09T22:33:07.000Z",
+      "observed_at": "2026-12-09T22:41:08.000Z",
+      "fetched_at": "2026-12-09T22:41:08.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -70,23 +69,22 @@
         "rpc_url": null,
         "exchanges": [
           "curve-stable-plain",
-          "ekubo-v3",
           "fluid-dex-t1",
           "lido"
         ],
-        "response_sha256": "7570dbab4370fbf4f03179b193898a4a4a0c0f95d498a5f228e6ec8d9c1a9409"
+        "response_sha256": "bd373d18399e99af4fb68db02cfdcbe8c42b60f1729d2c181657cee3f480ca46"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "125044904247286361027",
-      "amount": "125.044904247286361027",
-      "amount_before_aggregator_fee": "125.057409988285189546",
-      "aggregator_fee_amount_wei": "12505740998828519",
-      "observed_at": "2026-12-09T22:32:59.000Z",
-      "fetched_at": "2026-12-09T22:33:07.000Z",
+      "amount_out_wei": "125075967074096202676",
+      "amount": "125.075967074096202676",
+      "amount_before_aggregator_fee": "125.088475921688371513",
+      "aggregator_fee_amount_wei": "12508847592168837",
+      "observed_at": "2026-12-09T22:40:59.000Z",
+      "fetched_at": "2026-12-09T22:41:08.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -95,14 +93,16 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26595636",
-        "block_hash": "0x67f8ac9fe1f1975fd9c3a891b0e468fcaf550928f1a1376bd17c3e38643886fe",
+        "block_number": "26595676",
+        "block_hash": "0xf8013b9b14003046b06f97dc70cf58672212478d5a2ba1ca2e75d8b7a3bf9b13",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
-          "ekubov3",
-          "fluiddex"
+          "curvestablefactory",
+          "curvestableplain",
+          "fluiddex",
+          "wsteth"
         ],
-        "response_sha256": "e8e30570376158ac6c109608b5cfb2944d4056a8bfc7e53189e7f12322cb0120"
+        "response_sha256": "99c081c8ed386ee6dcc9c3b91c2bad93a1ce9e08716ed1b26d7ce6a44fc88f89"
       }
     }
   ]
