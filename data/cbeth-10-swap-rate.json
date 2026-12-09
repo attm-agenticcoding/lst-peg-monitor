@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.442427189259056386",
+  "amount": "11.442384627061319936",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11442427189259056386",
-  "unit_rate": "1.144242718925905638",
+  "amount_out_wei": "11442384627061319936",
+  "unit_rate": "1.144238462706131993",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2026-12-09T07:43:16.000Z",
-  "fetched_at": "2026-12-09T07:43:16.000Z",
-  "generated_at": "2026-12-09T07:43:17.000Z",
-  "valid_until": "2026-12-09T07:58:16.000Z",
+  "observed_at": "2026-12-09T07:51:16.000Z",
+  "fetched_at": "2026-12-09T07:51:16.000Z",
+  "generated_at": "2026-12-09T07:51:17.000Z",
+  "valid_until": "2026-12-09T08:06:16.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -35,31 +35,28 @@
     "rpc_url": null,
     "exchanges": [
       "aero-cl",
-      "aerodrome-cl-2",
-      "flux-prop",
-      "kipseli-prop",
-      "maverick-v2",
+      "lunarbase",
       "quickswap-v4",
       "uniswapv3"
     ],
-    "response_sha256": "4ed9e47c74918df6a84502584e38344f9dd05e7880a12c9452d4d26be1904a37"
+    "response_sha256": "429e61aedd7bbdbab3346e86b483fe27861c62246fb10376c8dbdd5ce5c86fbe"
   },
   "coverage": {
-    "available": 2,
+    "available": 1,
     "expected": 2,
-    "partial": false
+    "partial": true
   },
   "quotes": [
     {
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11442427189259056386",
-      "amount": "11.442427189259056386",
-      "amount_before_aggregator_fee": "11.442427189259056386",
+      "amount_out_wei": "11442384627061319936",
+      "amount": "11.442384627061319936",
+      "amount_before_aggregator_fee": "11.442384627061319936",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-09T07:43:16.000Z",
-      "fetched_at": "2026-12-09T07:43:16.000Z",
+      "observed_at": "2026-12-09T07:51:16.000Z",
+      "fetched_at": "2026-12-09T07:51:16.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -73,46 +70,17 @@
         "rpc_url": null,
         "exchanges": [
           "aero-cl",
-          "aerodrome-cl-2",
-          "flux-prop",
-          "kipseli-prop",
-          "maverick-v2",
+          "lunarbase",
           "quickswap-v4",
           "uniswapv3"
         ],
-        "response_sha256": "4ed9e47c74918df6a84502584e38344f9dd05e7880a12c9452d4d26be1904a37"
+        "response_sha256": "429e61aedd7bbdbab3346e86b483fe27861c62246fb10376c8dbdd5ce5c86fbe"
       }
     },
     {
       "provider": "velora",
-      "status": "ok",
-      "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11441142557769437765",
-      "amount": "11.441142557769437765",
-      "amount_before_aggregator_fee": "11.442286786448082573",
-      "aggregator_fee_amount_wei": "1144228678644808",
-      "observed_at": "2026-12-09T07:43:16.000Z",
-      "fetched_at": "2026-12-09T07:43:16.000Z",
-      "source": {
-        "type": "dex_aggregator",
-        "provider": "velora",
-        "chain_id": 8453,
-        "endpoint": "https://api.velora.xyz/prices?srcToken=0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22&destToken=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amount=10000000000000000000&srcDecimals=18&destDecimals=18&side=SELL&network=8453&version=6.2",
-        "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
-        "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "source_time_basis": "source_block_timestamp",
-        "block_number": "68059106",
-        "block_hash": "0xd1dfed41922cf216b6a6b5bd6b4761764f8b6a8ad4d04d4e1552d3a6b7156401",
-        "rpc_url": "https://base-rpc.publicnode.com",
-        "exchanges": [
-          "aerocl",
-          "maverickv2",
-          "metric-v1",
-          "quickswapv4",
-          "uniswapv3"
-        ],
-        "response_sha256": "d44ab0c78eb5e7cd192792376523f3b014ecc33b2a8f8493cb7f9a33fe65f0c2"
-      }
+      "status": "unavailable",
+      "error": "source_stale_or_future"
     }
   ]
 }
