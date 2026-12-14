@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "125.101051378997972747",
+  "amount": "125.098515764475543416",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "125101051378997972747",
-  "unit_rate": "1.251010513789979727",
+  "amount_out_wei": "125098515764475543416",
+  "unit_rate": "1.250985157644755434",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-14T04:45:00.000Z",
-  "fetched_at": "2026-12-14T04:45:00.000Z",
-  "generated_at": "2026-12-14T04:45:00.000Z",
-  "valid_until": "2026-12-14T05:00:00.000Z",
+  "observed_at": "2026-12-14T04:53:01.000Z",
+  "fetched_at": "2026-12-14T04:53:01.000Z",
+  "generated_at": "2026-12-14T04:53:01.000Z",
+  "valid_until": "2026-12-14T05:08:01.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -37,11 +37,12 @@
       "aero-cl",
       "curve-stable-ng",
       "curve-stable-plain",
-      "ekubo-v3",
       "etherfi-vampire",
-      "lido"
+      "fluid-dex-t1",
+      "lido",
+      "uniswapv3"
     ],
-    "response_sha256": "9ce4be1afbeee0e89410158de95492423687055864ab0c7f3016128ab353cc11"
+    "response_sha256": "e88c77a33054b01ac8386d44f0347d1da1b8b48f425222ba5f24e175b0fc7a2a"
   },
   "coverage": {
     "available": 2,
@@ -53,12 +54,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "125101051378997972747",
-      "amount": "125.101051378997972747",
-      "amount_before_aggregator_fee": "125.101051378997972747",
+      "amount_out_wei": "125098515764475543416",
+      "amount": "125.098515764475543416",
+      "amount_before_aggregator_fee": "125.098515764475543416",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-14T04:45:00.000Z",
-      "fetched_at": "2026-12-14T04:45:00.000Z",
+      "observed_at": "2026-12-14T04:53:01.000Z",
+      "fetched_at": "2026-12-14T04:53:01.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -74,23 +75,24 @@
           "aero-cl",
           "curve-stable-ng",
           "curve-stable-plain",
-          "ekubo-v3",
           "etherfi-vampire",
-          "lido"
+          "fluid-dex-t1",
+          "lido",
+          "uniswapv3"
         ],
-        "response_sha256": "9ce4be1afbeee0e89410158de95492423687055864ab0c7f3016128ab353cc11"
+        "response_sha256": "e88c77a33054b01ac8386d44f0347d1da1b8b48f425222ba5f24e175b0fc7a2a"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "125088527342009560372",
-      "amount": "125.088527342009560372",
-      "amount_before_aggregator_fee": "125.101037445754135786",
-      "aggregator_fee_amount_wei": "12510103744575414",
-      "observed_at": "2026-12-14T04:44:47.000Z",
-      "fetched_at": "2026-12-14T04:45:00.000Z",
+      "amount_out_wei": "125085997128989749165",
+      "amount": "125.085997128989749165",
+      "amount_before_aggregator_fee": "125.098506979687717937",
+      "aggregator_fee_amount_wei": "12509850697968772",
+      "observed_at": "2026-12-14T04:52:47.000Z",
+      "fetched_at": "2026-12-14T04:53:00.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -99,18 +101,20 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26626208",
-        "block_hash": "0x52afb2c94480879e8c0a7889c642ccee7b586464519a16b3c710154bc914079b",
+        "block_number": "26626247",
+        "block_hash": "0x3a95e011beb36081973a0407193c845b188ff123507b3c1d3ee725da86d59965",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
-          "aerocl",
           "curvestablefactory",
           "curvestableplain",
+          "curvev1stableng",
           "ekubov3",
-          "metric-v1",
+          "etherfi",
+          "fluiddex",
+          "uniswapv3",
           "wsteth"
         ],
-        "response_sha256": "68f7ec6c158fb70ee87ceeb7bd9c343d8cfc0127877e75844d5a1d3004d4dfbe"
+        "response_sha256": "6d2e78db197e2922b51bbc8c2a131fe228f54654637a52318977b8b4544f36d0"
       }
     }
   ]
