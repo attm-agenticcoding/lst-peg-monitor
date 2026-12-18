@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.445893729019970176",
+  "amount": "11.445876208846931968",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11445893729019970176",
-  "unit_rate": "1.144589372901997017",
+  "amount_out_wei": "11445876208846931968",
+  "unit_rate": "1.144587620884693196",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2026-12-18T02:23:41.000Z",
-  "fetched_at": "2026-12-18T02:23:41.000Z",
-  "generated_at": "2026-12-18T02:23:42.000Z",
-  "valid_until": "2026-12-18T02:38:41.000Z",
+  "observed_at": "2026-12-18T02:31:41.000Z",
+  "fetched_at": "2026-12-18T02:31:41.000Z",
+  "generated_at": "2026-12-18T02:31:41.000Z",
+  "valid_until": "2026-12-18T02:46:41.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -34,29 +34,26 @@
     "block_hash": null,
     "rpc_url": null,
     "exchanges": [
-      "aero-cl",
-      "aerodrome-cl-2",
-      "kipseli-prop",
-      "pancake-v3"
+      "aero-cl"
     ],
-    "response_sha256": "43bd28a39056dd8a4b5136e217a14d76b3bad4c76a236ac1a3b4dd6ceb8c4bf8"
+    "response_sha256": "56d56f80307bd6f5c4cf1122c633f55fc6f1f620df6a6d0de413e09093e52e50"
   },
   "coverage": {
-    "available": 1,
+    "available": 2,
     "expected": 2,
-    "partial": true
+    "partial": false
   },
   "quotes": [
     {
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11445893729019970176",
-      "amount": "11.445893729019970176",
-      "amount_before_aggregator_fee": "11.445893729019970176",
+      "amount_out_wei": "11445876208846931968",
+      "amount": "11.445876208846931968",
+      "amount_before_aggregator_fee": "11.445876208846931968",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-18T02:23:41.000Z",
-      "fetched_at": "2026-12-18T02:23:41.000Z",
+      "observed_at": "2026-12-18T02:31:41.000Z",
+      "fetched_at": "2026-12-18T02:31:41.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -69,18 +66,37 @@
         "block_hash": null,
         "rpc_url": null,
         "exchanges": [
-          "aero-cl",
-          "aerodrome-cl-2",
-          "kipseli-prop",
-          "pancake-v3"
+          "aero-cl"
         ],
-        "response_sha256": "43bd28a39056dd8a4b5136e217a14d76b3bad4c76a236ac1a3b4dd6ceb8c4bf8"
+        "response_sha256": "56d56f80307bd6f5c4cf1122c633f55fc6f1f620df6a6d0de413e09093e52e50"
       }
     },
     {
       "provider": "velora",
-      "status": "unavailable",
-      "error": "source_stale_or_future"
+      "status": "ok",
+      "amount_in_wei": "10000000000000000000",
+      "amount_out_wei": "11444588243854112841",
+      "amount": "11.444588243854112841",
+      "amount_before_aggregator_fee": "11.445732817135826424",
+      "aggregator_fee_amount_wei": "1144573281713583",
+      "observed_at": "2026-12-18T02:31:41.000Z",
+      "fetched_at": "2026-12-18T02:31:41.000Z",
+      "source": {
+        "type": "dex_aggregator",
+        "provider": "velora",
+        "chain_id": 8453,
+        "endpoint": "https://api.velora.xyz/prices?srcToken=0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22&destToken=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amount=10000000000000000000&srcDecimals=18&destDecimals=18&side=SELL&network=8453&version=6.2",
+        "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
+        "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "source_time_basis": "source_block_timestamp",
+        "block_number": "71853629",
+        "block_hash": "0xa3290203c36db105af1fffb55ee9b48b5f91ebcc3fb47365da1cfdf82ea97c3c",
+        "rpc_url": "https://base-rpc.publicnode.com",
+        "exchanges": [
+          "aerocl"
+        ],
+        "response_sha256": "90a92fc5f0957fee85a947b64537f76781faff84af9f17ba0c0b194f5f15a971"
+      }
     }
   ]
 }
