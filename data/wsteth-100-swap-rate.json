@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "125.159713696800659608",
+  "amount": "125.169979636373934688",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "125159713696800659608",
-  "unit_rate": "1.251597136968006596",
+  "amount_out_wei": "125169979636373934688",
+  "unit_rate": "1.251699796363739346",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-23T09:40:47.000Z",
-  "fetched_at": "2026-12-23T09:40:56.000Z",
-  "generated_at": "2026-12-23T09:41:00.000Z",
-  "valid_until": "2026-12-23T09:55:47.000Z",
+  "observed_at": "2026-12-23T09:49:00.000Z",
+  "fetched_at": "2026-12-23T09:49:00.000Z",
+  "generated_at": "2026-12-23T09:49:00.000Z",
+  "valid_until": "2026-12-23T10:04:00.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -24,45 +24,69 @@
   "gas_included": false,
   "source": {
     "type": "dex_aggregator",
-    "provider": "velora",
+    "provider": "kyberswap",
     "chain_id": 1,
-    "endpoint": "https://api.velora.xyz/prices?srcToken=0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0&destToken=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amount=100000000000000000000&srcDecimals=18&destDecimals=18&side=SELL&network=1&version=6.2",
+    "endpoint": "https://aggregator-api.kyberswap.com/ethereum/api/v1/routes?tokenIn=0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0&tokenOut=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amountIn=100000000000000000000&gasInclude=false",
     "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
     "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-    "source_time_basis": "source_block_timestamp",
-    "block_number": "26692260",
-    "block_hash": "0xc2524e0525a7bf045d014cc90114346965361a33a1f0ba82a01ab0a306e19043",
-    "rpc_url": "https://ethereum-rpc.publicnode.com",
+    "source_time_basis": "provider_quote_timestamp",
+    "block_number": null,
+    "block_hash": null,
+    "rpc_url": null,
     "exchanges": [
-      "curvev1stableng",
-      "ekubov3",
-      "etherfi",
-      "metric-v1",
+      "curve-stable-ng",
+      "ekubo-v3",
+      "etherfi-vampire",
       "uniswapv3"
     ],
-    "response_sha256": "7829447a0b6f99b6eac8746e191029909c1ca6bb79da78d5158e76135cffb76c"
+    "response_sha256": "b2a566f3c235e5e0e15ab645e325036c0d8c0df93ba377fbd2d63622f68b619c"
   },
   "coverage": {
-    "available": 1,
+    "available": 2,
     "expected": 2,
-    "partial": true
+    "partial": false
   },
   "quotes": [
     {
       "provider": "kyberswap",
-      "status": "unavailable",
-      "error": "http_503"
+      "status": "ok",
+      "amount_in_wei": "100000000000000000000",
+      "amount_out_wei": "125169979636373934688",
+      "amount": "125.169979636373934688",
+      "amount_before_aggregator_fee": "125.169979636373934688",
+      "aggregator_fee_amount_wei": "0",
+      "observed_at": "2026-12-23T09:49:00.000Z",
+      "fetched_at": "2026-12-23T09:49:00.000Z",
+      "source": {
+        "type": "dex_aggregator",
+        "provider": "kyberswap",
+        "chain_id": 1,
+        "endpoint": "https://aggregator-api.kyberswap.com/ethereum/api/v1/routes?tokenIn=0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0&tokenOut=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amountIn=100000000000000000000&gasInclude=false",
+        "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+        "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "source_time_basis": "provider_quote_timestamp",
+        "block_number": null,
+        "block_hash": null,
+        "rpc_url": null,
+        "exchanges": [
+          "curve-stable-ng",
+          "ekubo-v3",
+          "etherfi-vampire",
+          "uniswapv3"
+        ],
+        "response_sha256": "b2a566f3c235e5e0e15ab645e325036c0d8c0df93ba377fbd2d63622f68b619c"
+      }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "125159713696800659608",
-      "amount": "125.159713696800659608",
-      "amount_before_aggregator_fee": "125.172230919892648873",
-      "aggregator_fee_amount_wei": "12517223091989265",
-      "observed_at": "2026-12-23T09:40:47.000Z",
-      "fetched_at": "2026-12-23T09:40:56.000Z",
+      "amount_out_wei": "125157460040909612454",
+      "amount": "125.157460040909612454",
+      "amount_before_aggregator_fee": "125.169977038613473801",
+      "aggregator_fee_amount_wei": "12516997703861347",
+      "observed_at": "2026-12-23T09:48:47.000Z",
+      "fetched_at": "2026-12-23T09:48:56.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -71,8 +95,8 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26692260",
-        "block_hash": "0xc2524e0525a7bf045d014cc90114346965361a33a1f0ba82a01ab0a306e19043",
+        "block_number": "26692300",
+        "block_hash": "0x313280bd38047b20f9e1475e46816e120b98f4d1371899bbe7a77fa547b93ead",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
           "curvev1stableng",
@@ -81,7 +105,7 @@
           "metric-v1",
           "uniswapv3"
         ],
-        "response_sha256": "7829447a0b6f99b6eac8746e191029909c1ca6bb79da78d5158e76135cffb76c"
+        "response_sha256": "76a4d53eb930b7a887b37d3d16e6eb9e9d3dde2ec136c64c8f3e95611fffd377"
       }
     }
   ]
