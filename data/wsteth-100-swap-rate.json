@@ -5,16 +5,16 @@
   "base": "wstETH",
   "quote": "ETH",
   "base_amount": "100",
-  "amount": "125.212285179359008115",
+  "amount": "125.210985357408175501",
   "amount_in_wei": "100000000000000000000",
-  "amount_out_wei": "125212285179359008115",
-  "unit_rate": "1.252122851793590081",
+  "amount_out_wei": "125210985357408175501",
+  "unit_rate": "1.252109853574081755",
   "chain": "ethereum",
   "chain_id": 1,
-  "observed_at": "2026-12-31T00:27:18.000Z",
-  "fetched_at": "2026-12-31T00:27:18.000Z",
-  "generated_at": "2026-12-31T00:27:18.000Z",
-  "valid_until": "2026-12-31T00:42:18.000Z",
+  "observed_at": "2026-12-31T00:35:17.000Z",
+  "fetched_at": "2026-12-31T00:35:17.000Z",
+  "generated_at": "2026-12-31T00:35:17.000Z",
+  "valid_until": "2026-12-31T00:50:17.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -38,9 +38,10 @@
       "curve-stable-plain",
       "ekubo-v3",
       "generic-arm",
-      "lido"
+      "lido",
+      "uniswapv3"
     ],
-    "response_sha256": "7884aecd3e6ee94605db63f00bae27430bcb5746adf7f2f47445e1b98f842041"
+    "response_sha256": "290c83e8a675ae58c3151f19023a4863e5c8e6df3b478db90e861a71efc863e2"
   },
   "coverage": {
     "available": 2,
@@ -52,12 +53,12 @@
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "125212285179359008115",
-      "amount": "125.212285179359008115",
-      "amount_before_aggregator_fee": "125.212285179359008115",
+      "amount_out_wei": "125210985357408175501",
+      "amount": "125.210985357408175501",
+      "amount_before_aggregator_fee": "125.210985357408175501",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2026-12-31T00:27:18.000Z",
-      "fetched_at": "2026-12-31T00:27:18.000Z",
+      "observed_at": "2026-12-31T00:35:17.000Z",
+      "fetched_at": "2026-12-31T00:35:17.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -74,21 +75,22 @@
           "curve-stable-plain",
           "ekubo-v3",
           "generic-arm",
-          "lido"
+          "lido",
+          "uniswapv3"
         ],
-        "response_sha256": "7884aecd3e6ee94605db63f00bae27430bcb5746adf7f2f47445e1b98f842041"
+        "response_sha256": "290c83e8a675ae58c3151f19023a4863e5c8e6df3b478db90e861a71efc863e2"
       }
     },
     {
       "provider": "velora",
       "status": "ok",
       "amount_in_wei": "100000000000000000000",
-      "amount_out_wei": "125198556497333522914",
-      "amount": "125.198556497333522914",
-      "amount_before_aggregator_fee": "125.211077605094032317",
-      "aggregator_fee_amount_wei": "12521107760509403",
-      "observed_at": "2026-12-31T00:27:11.000Z",
-      "fetched_at": "2026-12-31T00:27:14.000Z",
+      "amount_out_wei": "125198440258944359149",
+      "amount": "125.198440258944359149",
+      "amount_before_aggregator_fee": "125.210961355079867136",
+      "aggregator_fee_amount_wei": "12521096135507987",
+      "observed_at": "2026-12-31T00:34:59.000Z",
+      "fetched_at": "2026-12-31T00:35:13.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "velora",
@@ -97,8 +99,8 @@
         "token_in": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
         "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "source_time_basis": "source_block_timestamp",
-        "block_number": "26746685",
-        "block_hash": "0x0ce72d67481a107c36b3b6b9e051e9c9bf5666cd5aaa3b564908b0c8fc24f863",
+        "block_number": "26746723",
+        "block_hash": "0x845b7ad63b47e7d11b02824368d2e47e45f09de4c8adb18d35dd5ecb62e70be0",
         "rpc_url": "https://ethereum-rpc.publicnode.com",
         "exchanges": [
           "aerocl",
@@ -107,7 +109,7 @@
           "oswap",
           "wsteth"
         ],
-        "response_sha256": "5a6f45f0efc725190f841c3f823bbf2627ea75bc7e4e62ee2daedf5d408231a4"
+        "response_sha256": "f77058492f1b79d07715dc7b483a19f2a4f1a651e4ea5ac78d864fde3ed58959"
       }
     }
   ]
