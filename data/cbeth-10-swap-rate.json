@@ -5,16 +5,16 @@
   "base": "cbETH",
   "quote": "ETH",
   "base_amount": "10",
-  "amount": "11.466467098533347328",
+  "amount": "11.466470510794315776",
   "amount_in_wei": "10000000000000000000",
-  "amount_out_wei": "11466467098533347328",
-  "unit_rate": "1.146646709853334732",
+  "amount_out_wei": "11466470510794315776",
+  "unit_rate": "1.146647051079431577",
   "chain": "base",
   "chain_id": 8453,
-  "observed_at": "2027-01-02T05:17:09.000Z",
-  "fetched_at": "2027-01-02T05:17:09.000Z",
-  "generated_at": "2027-01-02T05:17:12.000Z",
-  "valid_until": "2027-01-02T05:32:09.000Z",
+  "observed_at": "2027-01-02T05:25:09.000Z",
+  "fetched_at": "2027-01-02T05:25:09.000Z",
+  "generated_at": "2027-01-02T05:25:12.000Z",
+  "valid_until": "2027-01-02T05:40:09.000Z",
   "max_age_seconds": 900,
   "max_source_age_at_generation_seconds": 180,
   "comparison_window_seconds": 120,
@@ -36,24 +36,24 @@
     "exchanges": [
       "aero-cl"
     ],
-    "response_sha256": "a9bf297da0bf7fadf2a49dc12a338262a276b9373e0ab74bec28ce15f977131b"
+    "response_sha256": "ac97cc06cde4db4f51f996bf518701a8c66775f947919af523442b963ca5f035"
   },
   "coverage": {
-    "available": 2,
+    "available": 1,
     "expected": 2,
-    "partial": false
+    "partial": true
   },
   "quotes": [
     {
       "provider": "kyberswap",
       "status": "ok",
       "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11466467098533347328",
-      "amount": "11.466467098533347328",
-      "amount_before_aggregator_fee": "11.466467098533347328",
+      "amount_out_wei": "11466470510794315776",
+      "amount": "11.466470510794315776",
+      "amount_before_aggregator_fee": "11.466470510794315776",
       "aggregator_fee_amount_wei": "0",
-      "observed_at": "2027-01-02T05:17:09.000Z",
-      "fetched_at": "2027-01-02T05:17:09.000Z",
+      "observed_at": "2027-01-02T05:25:09.000Z",
+      "fetched_at": "2027-01-02T05:25:09.000Z",
       "source": {
         "type": "dex_aggregator",
         "provider": "kyberswap",
@@ -68,35 +68,13 @@
         "exchanges": [
           "aero-cl"
         ],
-        "response_sha256": "a9bf297da0bf7fadf2a49dc12a338262a276b9373e0ab74bec28ce15f977131b"
+        "response_sha256": "ac97cc06cde4db4f51f996bf518701a8c66775f947919af523442b963ca5f035"
       }
     },
     {
       "provider": "velora",
-      "status": "ok",
-      "amount_in_wei": "10000000000000000000",
-      "amount_out_wei": "11465206459541199689",
-      "amount": "11.465206459541199689",
-      "amount_before_aggregator_fee": "11.466353094850684757",
-      "aggregator_fee_amount_wei": "1146635309485068",
-      "observed_at": "2027-01-02T05:17:08.000Z",
-      "fetched_at": "2027-01-02T05:17:08.000Z",
-      "source": {
-        "type": "dex_aggregator",
-        "provider": "velora",
-        "chain_id": 8453,
-        "endpoint": "https://api.velora.xyz/prices?srcToken=0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22&destToken=0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&amount=10000000000000000000&srcDecimals=18&destDecimals=18&side=SELL&network=8453&version=6.2",
-        "token_in": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
-        "token_out": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-        "source_time_basis": "source_block_timestamp",
-        "block_number": "78383262",
-        "block_hash": "0xacf55906633b0e9348f5a820900db8377220a2b93af8f7995cd7ea45d9ea7da3",
-        "rpc_url": "https://base-rpc.publicnode.com",
-        "exchanges": [
-          "aerocl"
-        ],
-        "response_sha256": "636bc4ad419139aefb38802c19f88e4a2be95245eae32d2d4baf4dc41c36e4b1"
-      }
+      "status": "unavailable",
+      "error": "source_stale_or_future"
     }
   ]
 }
